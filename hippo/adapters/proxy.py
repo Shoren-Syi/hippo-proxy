@@ -323,7 +323,7 @@ def create_app(
             if app.state.writer is not None:
                 app.state.writer.close()
 
-    app = FastAPI(title="hippo-mem", version=__version__, lifespan=lifespan)
+    app = FastAPI(title="hippo-proxy", version=__version__, lifespan=lifespan)
     app.state.cfg = cfg
     app.state.db_path = db_path
     board_html_path = Path(__file__).resolve().parent.parent / "data" / "board.html"

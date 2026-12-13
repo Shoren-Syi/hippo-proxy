@@ -1,10 +1,10 @@
-"""100% Local Zero-Cloud Memory: Ollama + hippo-mem (SQLite, no vector DB).
+"""100% Local Zero-Cloud Memory: Ollama + hippo-proxy (SQLite, no vector DB).
 
 Setup:
     # 1. Pull a local model in Ollama
     ollama pull qwen2.5:14b
 
-    # 2. Point hippo-mem at Ollama via env vars (or ~/.hippo/config.yaml `upstream:`)
+    # 2. Point hippo-proxy at Ollama via env vars (or ~/.hippo/config.yaml `upstream:`)
     hippo init
     HIPPO_UPSTREAM__BASE_URL=http://127.0.0.1:11434/v1 \
     HIPPO_UPSTREAM__MODEL=qwen2.5:14b \

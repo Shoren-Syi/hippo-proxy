@@ -1,9 +1,9 @@
-"""Minimal hippo-mem example using the official OpenAI Python SDK.
+"""Minimal hippo-proxy example using the official OpenAI Python SDK.
 
 Works with OpenAI, DeepSeek, OpenRouter, Ollama, vLLM, or any OpenAI-compatible API:
 
     # Terminal 1: initialize & start the local memory proxy + visual board
-    pip install hippo-mem
+    pip install hippo-proxy
     hippo init
     hippo serve
     # -> OpenAI API:   http://127.0.0.1:8787/v1

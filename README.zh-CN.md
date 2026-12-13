@@ -1,13 +1,13 @@
 <div align="center">
 
-# hippo-mem
+# hippo-proxy
 
 ### 零向量数据库 · 单文件 SQLite 记忆代理 & 交互式记忆图谱（兼容任意 OpenAI API 模型）
 
 改一行 **`base_url`**，即可让 DeepSeek、OpenAI、OpenRouter、Ollama、vLLM、LM Studio、SillyTavern 拥有接近人类的长期记忆 —— 基于**单文件 SQLite WAL（峰值仅 59 MB 内存）**、**FTS5 三元组检索**、**艾宾浩斯遗忘曲线**、**前缀缓存友好的上下文装配**，并内置**三维交互式记忆看板**。
 
-[![CI](https://github.com/Shoren-Syi/hippo-mem/actions/workflows/ci.yml/badge.svg)](https://github.com/Shoren-Syi/hippo-mem/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/hippo-mem?color=83aaff&label=PyPI)](https://pypi.org/project/hippo-mem/)
+[![CI](https://github.com/Shoren-Syi/hippo-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/Shoren-Syi/hippo-proxy/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/hippo-proxy?color=83aaff&label=PyPI)](https://pypi.org/project/hippo-proxy/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-73d6c9.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-efc683.svg)](LICENSE)
 
@@ -20,7 +20,7 @@
 ---
 
 <div align="center">
-  <img src="docs/memory-board.gif" alt="hippo-mem 实时交互式三维记忆看板" width="100%" />
+  <img src="docs/memory-board.gif" alt="hippo-proxy 实时交互式三维记忆看板" width="100%" />
   <p><sub><code>http://127.0.0.1:8787/board</code> 实机录屏 · 三层记忆场（持久记忆 / 重点标注 / 遗忘权重池）+ 外圈存疑星环，由 <code>hippo serve</code> 直接提供</sub></p>
 </div>
 
@@ -46,7 +46,7 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `none`（仅最近 5 轮 + 人设） | `6.0%` | `0.000` | `549` | `12.4%` (`1.00x`) | `0 ms` | `0` |
 | `full`（全量历史重读，8k 上限） | `100.0%` | `0.000` | `4,412` | `100.0%` (`8.04x`) | `2 ms` | `0` |
-| **`hippo-mem`** | **`100.0%`** | **`0.000`** | **`745`** | **`16.9%`（省 83.1%）** | **`3 ms`** | **`0`** |
+| **`hippo-proxy`** | **`100.0%`** | **`0.000`** | **`745`** | **`16.9%`（省 83.1%）** | **`3 ms`** | **`0`** |
 
 ### 2. 并发压测与内存占用（`loadtest.py`）
 
@@ -89,7 +89,7 @@ python -m hippo.tools.cost_report --db /tmp/hippo-load/mem.db --eval-json /tmp/e
 ### 1. 安装并启动
 
 ```bash
-pip install hippo-mem
+pip install hippo-proxy
 hippo init
 hippo serve
 ```
@@ -135,7 +135,7 @@ hippo serve
 
 对于个人 Agent、编程助手和长对话角色扮演（数千到数万条记忆），引入向量数据库 + Embedding 模型往往带来沉重的内存/显存占用、时间/人名/否定句的模糊误召回，以及每次检索打乱顺序导致大模型 **KV 前缀缓存彻底失效**。
 
-`hippo-mem` 采用完全确定性、可解释的 **SQLite WAL + FTS5** 流水线：
+`hippo-proxy` 采用完全确定性、可解释的 **SQLite WAL + FTS5** 流水线：
 
 - **前缀缓存友好装配（`A → B → C → D → E → 时间锚`）**：人设、人物卡、钉住与事实固定在前，动态检索记忆与分钟级时间锚放在末尾；连续追问走结果级 D 段复用，最大化保住上游前缀缓存。
 - **艾宾浩斯遗忘曲线（`hot` / `warm` / `cold`）**：半衰期按写入重要度 `w0` 分档（3 天 / 30 天 / 180 天），每次真实召回延长半衰期。**遗忘 ≠ 删除**：日常对话过滤低权冷记忆，但显式回忆（"以前 / 之前 / 当时"）可穿透冷层。

@@ -1,13 +1,13 @@
 <div align="center">
 
-# hippo-mem
+# hippo-proxy
 
 ### Zero-Vector-DB SQLite Memory Proxy & Interactive Visual Graph for any OpenAI-compatible LLM
 
 Change **one line (`base_url`)** to give DeepSeek, OpenAI, OpenRouter, Ollama, vLLM, LM Studio, or SillyTavern persistent human-like memory — powered by a **single SQLite WAL file (59 MB peak RAM)**, **FTS5 trigram retrieval**, **Ebbinghaus forgetting curves**, **KV prefix-cache-friendly context packing**, and a **built-in 3D interactive memory field**.
 
-[![CI](https://github.com/Shoren-Syi/hippo-mem/actions/workflows/ci.yml/badge.svg)](https://github.com/Shoren-Syi/hippo-mem/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/hippo-mem?color=83aaff&label=PyPI)](https://pypi.org/project/hippo-mem/)
+[![CI](https://github.com/Shoren-Syi/hippo-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/Shoren-Syi/hippo-proxy/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/hippo-proxy?color=83aaff&label=PyPI)](https://pypi.org/project/hippo-proxy/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-73d6c9.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-efc683.svg)](LICENSE)
 
@@ -20,7 +20,7 @@ Change **one line (`base_url`)** to give DeepSeek, OpenAI, OpenRouter, Ollama, v
 ---
 
 <div align="center">
-  <img src="docs/memory-board.gif" alt="hippo-mem live interactive 3D memory graph" width="100%" />
+  <img src="docs/memory-board.gif" alt="hippo-proxy live interactive 3D memory graph" width="100%" />
   <p><sub>Live capture from <code>http://127.0.0.1:8787/board</code> — 3-layer memory field (Persistent / Pinned / Forgetting) + outer Doubts ring, served directly by <code>hippo serve</code></sub></p>
 </div>
 
@@ -46,7 +46,7 @@ Evaluated on `tests/fixtures/dialog_200.jsonl` (200 conversation turns, 50 plant
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `none` (last 5 turns + persona) | `6.0%` | `0.000` | `549` | `12.4%` (`1.00x`) | `0 ms` | `0` |
 | `full` (full history replay, 8k cap) | `100.0%` | `0.000` | `4,412` | `100.0%` (`8.04x`) | `2 ms` | `0` |
-| **`hippo-mem`** | **`100.0%`** | **`0.000`** | **`745`** | **`16.9%` (-83.1%)** | **`3 ms`** | **`0`** |
+| **`hippo-proxy`** | **`100.0%`** | **`0.000`** | **`745`** | **`16.9%` (-83.1%)** | **`3 ms`** | **`0`** |
 
 ### 2. Concurrency, Scale & Memory Footprint (`loadtest.py`)
 
@@ -89,7 +89,7 @@ python -m hippo.tools.cost_report --db /tmp/hippo-load/mem.db --eval-json /tmp/e
 ### 1. Install & Start
 
 ```bash
-pip install hippo-mem
+pip install hippo-proxy
 hippo init
 hippo serve
 ```
@@ -135,7 +135,7 @@ hippo serve
 
 Why no embeddings or vector database? For personal agents, coding companions, and roleplay sessions (thousands to tens of thousands of memories), embeddings add heavy RAM/GPU overhead, fuzzy false positives on dates/names/negations, and destroy LLM prompt prefix caching when retrieved chunks reshuffle every turn.
 
-`hippo-mem` replaces the vector stack with a deterministic, inspectable **SQLite WAL + FTS5** pipeline:
+`hippo-proxy` replaces the vector stack with a deterministic, inspectable **SQLite WAL + FTS5** pipeline:
 
 ```mermaid
 flowchart LR

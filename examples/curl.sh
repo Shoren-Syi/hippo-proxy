@@ -10,7 +10,7 @@ echo "==> Health check"
 curl -sS "${BASE_URL}/health"
 echo ""
 
-echo "==> Chat completion via hippo-mem proxy"
+echo "==> Chat completion via hippo-proxy proxy"
 curl -sS "${BASE_URL}/v1/chat/completions" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer ${API_KEY}" \

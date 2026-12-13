@@ -2,7 +2,7 @@
 
 ## 1.0.0
 
-First standalone global PyPI release of **`hippo-mem`** — extracted from the production-tested Hippo kernel (`M0`–`M78`, 1,100+ unit & integration tests) originally developed alongside [`dsh-plugin-xujie-memory`](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory).
+First standalone global PyPI release of **`hippo-proxy`** — extracted from the production-tested Hippo kernel (`M0`–`M78`, 1,100+ unit & integration tests) originally developed alongside [`dsh-plugin-xujie-memory`](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory).
 
 ### Highlights
 - **Zero-Vector-DB SQLite Memory Proxy**: Single SQLite WAL file + FTS5 trigram index + 3-tier Ebbinghaus forgetting curve + temporal fact ledger + entity trait cards.

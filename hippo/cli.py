@@ -125,7 +125,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
                        f"httpx {httpx.__version__}"))
     except ImportError as e:  # noqa: BLE001
         checks.append(("代理依赖", False,
-                       f"缺 {e.name}：pip install hippo-mem"))
+                       f"缺 {e.name}：pip install hippo-proxy"))
 
     try:
         _config_for(args)
@@ -965,7 +965,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
     except Exception as exc:  # noqa: BLE001
         # 备份失败不该拦住对话服务：记忆是锦上添花，不是路由器。
         print(f"  备份      今日自动备份失败：{exc}", file=sys.stderr)
-    print(f"hippo-mem proxy ready → {base}")
+    print(f"hippo-proxy proxy ready → {base}")
     print(f"  OpenAI API   {base}/v1")
     print(f"  Visual Board {base}/board")
     print(f"  Database     {db}")
@@ -989,9 +989,9 @@ def cmd_serve(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="hippo",
-        description="hippo-mem · Zero-Vector-DB SQLite Memory Proxy & Visual Graph for OpenAI-compatible LLMs",
+        description="hippo-proxy · Zero-Vector-DB SQLite Memory Proxy & Visual Graph for OpenAI-compatible LLMs",
     )
-    p.add_argument("--version", action="version", version=f"hippo-mem {__version__}")
+    p.add_argument("--version", action="version", version=f"hippo-proxy {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     def common(sp: argparse.ArgumentParser) -> None:

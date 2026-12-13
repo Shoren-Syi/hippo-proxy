@@ -1,11 +1,11 @@
-# Using hippo-mem with SillyTavern
+# Using hippo-proxy with SillyTavern
 
 Give any SillyTavern character persistent, human-like long-term memory with Ebbinghaus forgetting curves, entity cards, temporal facts, and a live interactive 3D memory graph — **without setting up Chroma, Qdrant, or embedding models**.
 
 ## 1. Start the local proxy
 
 ```bash
-pip install hippo-mem
+pip install hippo-proxy
 hippo init
 hippo serve --port 8787
 ```
@@ -31,7 +31,7 @@ Your proxy is now live at:
 
 ## 3. Character / Session Isolation
 
-By default, `hippo-mem` separates episodic events, plans, and doubts per session via the `X-Hippo-Session` HTTP header (and shares user-level persistent facts/traits across sessions when `retrieve.cross_session: true`).
+By default, `hippo-proxy` separates episodic events, plans, and doubts per session via the `X-Hippo-Session` HTTP header (and shares user-level persistent facts/traits across sessions when `retrieve.cross_session: true`).
 
 To isolate each character's episodic timeline in SillyTavern:
 - Add a Custom Header `X-Hippo-Session: <character-name>` per preset/connection profile, or toggle `retrieve.cross_session: false` in `~/.hippo/config.yaml` for strict per-character isolation.

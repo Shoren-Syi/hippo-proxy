@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_pyproject_and_package_version_match():
     data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert data["project"]["name"] == "hippo-mem"
+    assert data["project"]["name"] == "hippo-proxy"
     assert data["project"]["version"] == hippo.__version__
 
 
