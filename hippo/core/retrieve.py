@@ -68,19 +68,23 @@ _HIST_WORDS = (
     "以前", "之前", "原来", "原先", "当时", "那时候", "那会儿", "那时",
     "从前", "过去", "小时候", "童年", "当年", "曾经", "原先的", "旧的",
     "前任", "上一份", "上一个", "老东家",
+    "previously", "used to", "back when", "in the past", "formerly",
+    "last year", "years ago", "months ago", "remember when", "earlier",
 )
 
 # 近期意图（parse_span 解析不出具体区间的那些，如"最近""这几天"）
 _RECENT_WORDS = (
     "最近", "近期", "近来", "这几天", "这两天", "这阵子", "这段时间",
     "刚才", "刚刚", "最近几天",
+    "recently", "lately", "these days", "just now", "this week",
 )
 
 # 时间词若是在修饰"说"这个动作，它就不是事件时间。
 # "我上周说要搬家"：搬家可能发生在三个月前，上周只是"说"的时间。
 # 按 [上周, 现在) 过滤会把搬家事件砍掉，然后关键词"搬家"也捞不到——
 # 这是 L1 唯一一类"错杀且无法在下游补救"的误判，必须在源头放过。
-_SPEECH_VERBS = ("说", "讲", "聊", "问", "提", "谈", "告诉", "回复", "答应", "提过", "说过")
+_SPEECH_VERBS = ("说", "讲", "聊", "问", "提", "谈", "告诉", "回复", "答应", "提过", "说过",
+                 "said", "told", "mentioned", "asked", "talked")
 _SPEECH_WINDOW = 4          # 时间词前后几个字内算"修饰言说"
 
 # 这些 kind 不进候选集：
@@ -148,6 +152,7 @@ def extract_entities_in_query(
     src = _nfkc(text)
     if not src:
         return [], []
+    src_low = src.lower()
 
     # (名字, entity_id)。canonical 和 aliases 一视同仁：别名就是用户嘴里说的那个。
     pairs: list[tuple[str, int]] = []
@@ -165,12 +170,22 @@ def extract_entities_in_query(
     hit_ids: list[int] = []
     hit_names: list[str] = []
     for name, eid in pairs:
+        is_ascii = name.isascii()
+        needle = name.lower() if is_ascii else name
+        hay = src_low if is_ascii else src
         start = 0
         while True:
-            i = src.find(name, start)
+            i = hay.find(needle, start)
             if i < 0:
                 break
-            j = i + len(name)
+            j = i + len(needle)
+            # For ASCII names (e.g. "Al", "Sam"), enforce word boundaries so "Sam" doesn't match "sample"
+            if is_ascii:
+                left_ok = i == 0 or not hay[i - 1].isalnum()
+                right_ok = j == len(hay) or not hay[j].isalnum()
+                if not (left_ok and right_ok):
+                    start = i + 1
+                    continue
             if not any(i < b and j > a for a, b in taken):
                 taken.append((i, j))
                 if eid not in hit_ids:
@@ -186,7 +201,8 @@ def _speech_near(text: str, at: int, width: int, span_len: int) -> bool:
     """时间词附近有没有言说动词。"""
     lo = max(0, at - width)
     hi = min(len(text), at + span_len + width)
-    return any(v in text[lo:hi] for v in _SPEECH_VERBS)
+    window = text[lo:hi].lower()
+    return any(v in window for v in _SPEECH_VERBS)
 
 
 def parse_query(
@@ -195,6 +211,7 @@ def parse_query(
 ) -> Query:
     """把一句人话拆成 L1 的三件条件：谁 / 什么时候 / 要不要历史。"""
     src = _nfkc(text or "").strip()
+    src_low = src.lower()
     q = Query(text=src)
 
     q.entity_ids, q.entity_names = extract_entities_in_query(src, session, store)
@@ -205,7 +222,7 @@ def parse_query(
     # 1) 历史词优先。句子里同时出现"以前"和"上周"时，"以前"才是真意图：
     #    "我上周跟你说我以前住北京"——问的是以前。
     for w in _HIST_WORDS:
-        if w in src:
+        if (w in src_low) if w.isascii() else (w in src):
             q.mode = HISTORICAL
             q.signals.append(w)
             break
@@ -229,7 +246,7 @@ def parse_query(
     # 3) 没解析出区间但有近期词 → 固定窗口
     if q.span is None and not q.time_muted:
         for w in _RECENT_WORDS:
-            if w in src:
+            if (w in src_low) if w.isascii() else (w in src):
                 if q.mode != HISTORICAL:
                     q.mode = RECENT
                 q.signals.append(w)

@@ -1242,6 +1242,65 @@ class Store:
         ).fetchall()
         return [(int(r["rowid"]), float(r["score"])) for r in rows]
 
+    def fts_search_tokens(
+        self,
+        tokens: Sequence[str],
+        *,
+        candidates: Sequence[int] | None = None,
+        limit: int = 40,
+    ) -> list[tuple[int, float]]:
+        """Multi-token FTS5 trigram BM25 search over (summary, keywords).
+
+        SQLite's built-in bm25() automatically applies IDF weighting across the
+        indexed corpus so rare content words outrank ubiquitous names/terms.
+        Returns [(event_id, normalized_rank_0_to_1), ...] ordered best-first.
+        """
+        terms = []
+        seen: set[str] = set()
+        for raw in tokens:
+            t = str(raw or "").strip().replace('"', "")
+            # FTS5 trigram tokenizer requires >= 3 characters per term
+            if len(t) < 3:
+                continue
+            low = t.lower()
+            if low in seen:
+                continue
+            seen.add(low)
+            terms.append(f'"{t}"')
+            if len(terms) >= 12:
+                break
+        if not terms:
+            return []
+        match_expr = " OR ".join(terms)
+        cand_set = {int(i) for i in candidates} if candidates is not None else None
+        if cand_set is not None and not cand_set:
+            return []
+        # Note: Do NOT put `AND rowid IN (...)` in SQLite FTS5 MATCH queries —
+        # SQLite evaluates MATCH per rowid in the IN list (~200x slower).
+        # Instead fetch top BM25 rows via FTS5 index directly (~1-2ms) and filter in Python.
+        fetch_lim = int(limit) if cand_set is None else max(int(limit) * 6, 300)
+        try:
+            rows = self.conn.execute(
+                "SELECT rowid, bm25(events_fts) AS score FROM events_fts "
+                "WHERE events_fts MATCH ? ORDER BY score LIMIT ?",
+                (match_expr, fetch_lim),
+            ).fetchall()
+        except Exception:  # noqa: BLE001 - FTS5 unavailable or malformed query
+            return []
+        if cand_set is not None:
+            rows = [r for r in rows if int(r["rowid"]) in cand_set][: int(limit)]
+        if not rows:
+            return []
+        # SQLite bm25() is negative (more negative = better match). Normalize to (0, 1].
+        best = min(float(r["score"]) for r in rows)
+        denom = abs(best) if best < 0 else 1.0
+        out: list[tuple[int, float]] = []
+        for r in rows:
+            sc = float(r["score"])
+            norm = min(1.0, max(0.05, abs(sc) / denom)) if sc < 0 else 0.05
+            out.append((int(r["rowid"]), norm))
+        return out
+
     # ------------------------------------------------------------ M15.3 归档
     def archive_candidates(self, *, max_weight: float = 0.05,
                            idle_days: int = 365, now: int | None = None,

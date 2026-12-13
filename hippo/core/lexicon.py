@@ -121,14 +121,29 @@ def query_tokens(text: str, *, limit: int = MAX_QUERY_TOKENS) -> list[str]:
         if 2 <= len(chunk) <= WHOLE_KEEP:
             whole.append(chunk)
 
+    ascii_stems: list[str] = []
     for m in _ASCII.finditer(src):
         t = m.group().strip("._+-")
-        if len(t) >= 2 and not _ONLY_NUM.match(t):
+        if len(t) >= 2 and not _ONLY_NUM.match(t) and not _is_noise(t):
             ascii_words.append(t)
+            # Light zero-dep English stemming so "painted"/"painting"/"hobbies"/"dogs" match stored keywords
+            stem = ""
+            if len(t) > 5 and t.endswith("ies"):
+                stem = t[:-3] + "y"
+            elif len(t) > 5 and t.endswith("ing"):
+                stem = t[:-3]
+            elif len(t) > 4 and t.endswith("ed"):
+                stem = t[:-2]
+            elif len(t) > 4 and t.endswith("es"):
+                stem = t[:-2]
+            elif len(t) > 3 and t.endswith("s") and not t.endswith("ss"):
+                stem = t[:-1]
+            if stem and len(stem) >= 3 and not _is_noise(stem) and stem != t:
+                ascii_stems.append(stem)
 
     # 顺序 = 召回优先级。整段排在 4-gram 之前：它更长、更 specific，
     # 而且一个整段命中胜过四个碎片命中。
-    merged = [*g2, *g3, *ascii_words, *whole, *g4, *weak]
+    merged = [*g2, *g3, *ascii_words, *whole, *ascii_stems, *g4, *weak]
 
     seen: set[str] = set()
     out: list[str] = []

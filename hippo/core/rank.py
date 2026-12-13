@@ -260,14 +260,43 @@ def l2_search(
     # 先转简体再分词：库里的关键词是抽取器写的，全是简体。
     # 用户拿繁体问（"臺灣""這個"）时，字面重叠一个都没有，倒排全空。
     plain = to_simplified(qtext)
-    toks = list(dict.fromkeys(
-        [*expand_synonyms(plain), *query_tokens(plain)]))[:MAX_QUERY_TOKENS]
+    syn_toks = list(dict.fromkeys(expand_synonyms(plain)))
+    q_toks = list(dict.fromkeys(query_tokens(plain)))
+    toks = list(dict.fromkeys([*syn_toks, *q_toks]))[:MAX_QUERY_TOKENS]
     hits: dict[int, tuple[int, list[str]]] = {}
+    fts_scores: dict[int, float] = {}
     if toks and cand:
+        # Entity names are already enforced by L1 candidate filtering; keeping them
+        # in kw_search / FTS5 causes ubiquitous speaker/entity names to flood LIMIT
+        # and dilute rare content words when other query terms exist.
+        ent_low = {n.lower() for n in (q.entity_names or [])}
+        non_ent_toks = [t for t in toks if t.lower() not in ent_low] if ent_low else toks
+        kw_toks = non_ent_toks or toks
         rows = store.kw_search(
-            session, toks, limit=max(40, max_items * 4),
+            session, kw_toks, limit=max(40, max_items * 4),
             candidates=cand, include_historical=q.include_historical)
+        if not rows and kw_toks is not toks:
+            rows = store.kw_search(
+                session, toks, limit=max(40, max_items * 4),
+                candidates=cand, include_historical=q.include_historical)
         hits = {ev.id: (h, m) for ev, h, m in rows}
+        # Fuse SQLite FTS5 trigram BM25 over (summary, keywords):
+        # Pass real words (ASCII/Latin >=3 chars + dictionary synonyms >=3 chars),
+        # NOT raw sliding-window CJK character n-grams which match noisy stop-phrases.
+        if hasattr(store, "fts_search_tokens"):
+            fts_raw = [t for t in syn_toks if len(t) >= 3] + [
+                t for t in q_toks if t.isascii() and len(t) >= 3
+            ]
+            fts_toks = [t for t in dict.fromkeys(fts_raw) if t.lower() not in ent_low]
+            if not fts_toks and fts_raw:
+                fts_toks = list(dict.fromkeys(fts_raw))
+            if fts_toks:
+                for eid, fscore in store.fts_search_tokens(
+                    fts_toks, candidates=cand, limit=max(40, max_items * 4),
+                ):
+                    fts_scores[eid] = fscore
+                    if eid not in hits:
+                        hits[eid] = (1, ["fts5"])
 
     # ---- 子串兜底：关键词零命中/命中太少时，用问题里的二元组扫 summary+raw
     #
@@ -312,6 +341,9 @@ def l2_search(
     for ev, h, m in pool:
         s = score_event(ev, kw_hit=h, now_ts=now_ts, half_life=half_life,
                         w=weights, soft_since=q.soft_since)
+        if ev.id in fts_scores:
+            # Blend IDF-weighted FTS5 BM25 relevance so rare content terms outrank generic hits
+            s += 0.65 * weights["keyword"] * fts_scores[ev.id]
         text_clip = clip_tokens(ev.summary or ev.raw, per_tokens)
         scored[ev.id] = MemoryItem(
             event=ev, score=round(s, 6), kw_hit=h, matched=m,

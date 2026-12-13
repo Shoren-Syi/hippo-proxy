@@ -304,63 +304,65 @@
     <div class="stage-top">
       <header class="stage-head">
         <p class="eyebrow">HIPPOCAMPUS · MEMORY FIELD</p>
-        <h1 class="title">记忆看板</h1>
-        <p class="sub" id="sub"> </p>
+        <h1 class="title" id="boardTitle">Memory Board</h1>
+        <p class="sub" id="sub">&nbsp;</p>
         <p class="sub" id="extractStatus" role="status" hidden></p>
       </header>
-      <div class="controls" role="toolbar" aria-label="视图">
-        <button type="button" class="tool" id="btnRotate" aria-label="暂停自转" aria-pressed="true"></button>
+      <div class="controls" role="toolbar" aria-label="View controls">
+        <button type="button" class="tool" id="btnRotate" aria-label="Pause rotation" aria-pressed="true"></button>
         <span class="tool-sep" aria-hidden="true"></span>
-        <button type="button" class="tool" id="btnZoomOut" aria-label="缩小"></button>
-        <button type="button" class="tool" id="btnZoomIn" aria-label="放大"></button>
-        <button type="button" class="tool" id="btnReset" aria-label="重置视角"></button>
+        <button type="button" class="tool" id="btnZoomOut" aria-label="Zoom out"></button>
+        <button type="button" class="tool" id="btnZoomIn" aria-label="Zoom in"></button>
+        <button type="button" class="tool" id="btnReset" aria-label="Reset view"></button>
         <span class="tool-sep" aria-hidden="true"></span>
-        <button type="button" class="tool" id="btnRefresh" aria-label="刷新数据"></button>
+        <button type="button" class="tool" id="btnRefresh" aria-label="Refresh data"></button>
+        <span class="tool-sep" aria-hidden="true"></span>
+        <button type="button" class="tool" id="btnLang" aria-label="Switch language" style="width:auto;padding:0 12px;font-size:12px;font-weight:600;letter-spacing:.04em">中文</button>
       </div>
     </div>
     <div class="legend" id="legend">
-      <span><i class="g-dot" data-layer="0"></i>持久记忆 · 事实/人物</span>
-      <span><i class="g-diamond" data-layer="1"></i>重点标注 · 钉住</span>
-      <span><i class="g-dot" data-layer="2"></i>遗忘权重池 · 按权重衰减</span>
-      <span><i class="g-diamond" data-layer="1"></i>存疑池（外挂，不在三层）</span>
-      <span class="legend-quiet">圆环表示邻近节点聚合，点击放大；纤维与脉冲不代表记录</span>
+      <span><i class="g-dot" data-layer="0"></i><span data-i18n="leg0">Persistent · Facts &amp; Entities</span></span>
+      <span><i class="g-diamond" data-layer="1"></i><span data-i18n="leg1">Pinned · Never Decays</span></span>
+      <span><i class="g-dot" data-layer="2"></i><span data-i18n="leg2">Forgetting Pool · Decay Weighted</span></span>
+      <span><i class="g-diamond" data-layer="1"></i><span data-i18n="leg3">Doubts Ring (Outer)</span></span>
+      <span class="legend-quiet" data-i18n="legQuiet">Rings indicate clustered nodes (click to zoom); fibers &amp; pulses are decorative</span>
     </div>
     <div class="overlay" id="overlay" hidden></div>
   </section>
 
   <!-- 右侧管理抽屉 -->
-  <aside class="inspector" aria-label="记忆管理">
+  <aside class="inspector" aria-label="Memory inspector">
     <div class="drawer-main" id="drawerMain" hidden>
       <div class="insp-head">
         <div class="drawer-title">
-          <div><span>MEMORY BOARD</span><h2 id="drawerTitle">事件</h2></div>
-          <button type="button" class="workbench-toggle" id="btnCollapse">收起</button>
+          <div><span>MEMORY BOARD</span><h2 id="drawerTitle">Events</h2></div>
+          <button type="button" class="workbench-toggle" id="btnCollapse">Close</button>
         </div>
         <div class="search" role="search">
           <span id="searchIcon"></span>
-          <input class="search-input" id="q" type="search" placeholder="搜索当前视图…" aria-label="搜索记忆" />
+          <input class="search-input" id="q" type="search" placeholder="Search current view…" aria-label="Search memories" />
           <span class="spinner spinner-sm" id="searchSpin" hidden aria-hidden="true"></span>
-          <button type="button" class="icon-btn" id="btnClearQ" aria-label="清除搜索" hidden style="width:36px;height:36px"></button>
+          <button type="button" class="icon-btn" id="btnClearQ" aria-label="Clear search" hidden style="width:36px;height:36px"></button>
         </div>
       </div>
       <div class="insp-body" id="inspBody"></div>
       <div class="drawer-footer">
-        <button type="button" class="btn" id="btnFocusSearch">搜索记忆</button>
-        <button type="button" class="btn" id="btnGraph">回到全图</button>
+        <button type="button" class="btn" id="btnFocusSearch">Search</button>
+        <button type="button" class="btn" id="btnGraph">Full Graph</button>
       </div>
     </div>
-    <nav class="drawer-nav" aria-label="记忆管理导航">
-      <button type="button" class="nav-item" data-tab="events">事件<span class="nav-count" data-count="events"></span></button>
-      <button type="button" class="nav-item" data-tab="facts">事实<span class="nav-count" data-count="facts"></span></button>
-      <button type="button" class="nav-item" data-tab="entities">人物<span class="nav-count" data-count="entities"></span></button>
-      <button type="button" class="nav-item" data-tab="doubts">存疑池<span class="nav-count" data-count="doubts"></span></button>
-      <button type="button" class="nav-item" data-tab="qq">QQ<span class="nav-count" data-count="qq"></span></button>
-      <button type="button" class="nav-item" data-tab="status">状态<span class="nav-count" data-count="status"></span></button>
+    <nav class="drawer-nav" aria-label="Memory navigation">
+      <button type="button" class="nav-item" data-tab="events"><span class="nav-label">Events</span><span class="nav-count" data-count="events"></span></button>
+      <button type="button" class="nav-item" data-tab="facts"><span class="nav-label">Facts</span><span class="nav-count" data-count="facts"></span></button>
+      <button type="button" class="nav-item" data-tab="entities"><span class="nav-label">Entities</span><span class="nav-count" data-count="entities"></span></button>
+      <button type="button" class="nav-item" data-tab="doubts"><span class="nav-label">Doubts</span><span class="nav-count" data-count="doubts"></span></button>
+      <button type="button" class="nav-item" data-tab="qq" id="navQQ"><span class="nav-label">QQ</span><span class="nav-count" data-count="qq"></span></button>
+      <button type="button" class="nav-item" data-tab="status"><span class="nav-label">Status</span><span class="nav-count" data-count="status"></span></button>
     </nav>
   </aside>
 
   <!-- 底部状态仪表条 -->
-  <section class="console" aria-label="记忆状态总览" id="console"></section>
+  <section class="console" aria-label="Memory overview" id="console"></section>
 </div>
 
 <script>
@@ -2104,23 +2106,169 @@ const ICON = {
   alert: svg('<path d="M8 2.2L14.6 13H1.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.2v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'),
 };
 
+// ---------- 国际化（EN / 中文，支持 ?lang=en|zh、localStorage、自动跟随浏览器） ----------
+const I18N = {
+  en: {
+    pageTitle: "Hippo · Memory Board",
+    title: "Memory Board",
+    switchBtn: "中文",
+    leg0: "Persistent · Facts & Entities",
+    leg1: "Pinned · Never Decays",
+    leg2: "Forgetting Pool · Decay Weighted",
+    leg3: "Doubts Ring (Outer)",
+    legQuiet: "Rings indicate clustered nodes (click to zoom); fibers & pulses are decorative",
+    close: "Close",
+    searchPh: "Search current view…",
+    searchBtn: "Search",
+    fullGraph: "Full Graph",
+    layers: ["Persistent", "Pinned", "Forgetting"],
+    layerCaptions: ["PERSISTENT", "PINNED", "FORGETTING"],
+    kind: { event: "Event", fact: "Fact", trait: "Trait", entity: "Entity", turn: "Turn", doubt: "Doubt" },
+    tier: { hot: "hot", warm: "warm", cold: "cold" },
+    tabs: { events: "Events", facts: "Facts", entities: "Entities", doubts: "Doubts", qq: "QQ", status: "Status" },
+    detailSuffix: " · Detail",
+    sub: (n, e, c) => `${n} nodes · ${e} edges · Events ${c.events ?? 0} / Facts ${c.facts ?? 0} / Entities ${c.entities ?? 0} / Doubts ${c.doubts ?? 0}`,
+    noKeyWarn: "No API key configured: turns are saved locally, background extraction paused.",
+    overview: "Memory Overview",
+    turnsLabel: (n) => `${n} turns`,
+    evLabel: "Events",
+    factLabel: "Facts",
+    activeNow: "Active now",
+    entLabel: "Entities",
+    recognized: "Recognized",
+    layersLabel: "Layers",
+    edgeLabel: "Edges",
+    realEdges: "Real graph links",
+    results: (n, off) => `${n} result${n === 1 ? "" : "s"}${off > 0 ? ` · ${off} off-graph` : ""}`,
+    noResults: "No matches",
+    noRecords: "No records yet",
+    notFound: (q, tab) => `No ${tab.toLowerCase()} matching "${q}".`,
+    emptyEvents: "No events yet. Chat via the proxy or MCP to extract memories automatically.",
+    emptyFacts: "No facts yet. Cities, jobs, preferences, and allergies appear here automatically.",
+    emptyEntities: "No entities yet. People and things mentioned in conversation appear here.",
+    noSummary: "(No summary)",
+    conf: "Conf",
+    impact: "Impact",
+    cost: "Cost",
+    aliases: "Aliases",
+    derivedReadOnly: "Derived · Read-only",
+    mTier: "Tier", mTime: "Time", mWeight: "Weight", mPinned: "Pinned", mYes: "Yes", mNo: "No",
+    mSession: "Session", mKeywords: "Keywords", mRaw: "Verbatim Preview", mSiblings: "Same-Session Events",
+    mConf: "Confidence", mOwner: "Entity", mType: "Type", mRelFacts: "Related Facts", mTraits: "Traits", mRole: "Role",
+    loading: "Loading memory graph…",
+    errTitle: "Cannot reach hippo kernel",
+    errBody: "Check that hippo serve is running, then retry.",
+    retry: "Retry",
+    emptyTitle: "Memory field is empty",
+    emptyNoKey: "Configure an upstream API key (OPENAI_API_KEY / DEEPSEEK_API_KEY) or use `hippo remember` / MCP tools.",
+    emptyWait: "Start chatting through the proxy or call `hippo remember` — your 3-layer memory field will grow here.",
+    loadFail: "Failed to load: ",
+    doubtsChip: "Doubts",
+  },
+  zh: {
+    pageTitle: "海马体 · 记忆看板",
+    title: "记忆看板",
+    switchBtn: "EN",
+    leg0: "持久记忆 · 事实/人物",
+    leg1: "重点标注 · 钉住",
+    leg2: "遗忘权重池 · 按权重衰减",
+    leg3: "存疑池（外挂，不在三层）",
+    legQuiet: "圆环表示邻近节点聚合，点击放大；纤维与脉冲不代表记录",
+    close: "收起",
+    searchPh: "搜索当前视图…",
+    searchBtn: "搜索记忆",
+    fullGraph: "回到全图",
+    layers: ["持久记忆", "重点标注", "遗忘权重池"],
+    layerCaptions: ["持久记忆 PERSISTENT", "重点标注 PINNED", "遗忘权重池 FORGETTING"],
+    kind: { event: "事件", fact: "事实", trait: "特征", entity: "人物", turn: "原话", doubt: "存疑" },
+    tier: { hot: "hot · 热", warm: "warm · 温", cold: "cold · 冷" },
+    tabs: { events: "事件", facts: "事实", entities: "人物", doubts: "存疑池", qq: "QQ 接入", status: "状态" },
+    detailSuffix: " · 详情",
+    sub: (n, e, c) => `${n} 个节点 · ${e} 条关联 · 事件 ${c.events ?? 0} / 事实 ${c.facts ?? 0} / 人物 ${c.entities ?? 0} / 存疑 ${c.doubts ?? 0}`,
+    noKeyWarn: "未配置 API key：仅保存对话，暂不自动提取记忆。",
+    overview: "记忆总览",
+    turnsLabel: (n) => `轮次 ${n}`,
+    evLabel: "事件",
+    factLabel: "事实",
+    activeNow: "当前有效",
+    entLabel: "人物",
+    recognized: "已识别",
+    layersLabel: "三层节点",
+    edgeLabel: "关联",
+    realEdges: "图中真实关联",
+    results: (n, off) => `${n} 条结果${off > 0 ? ` · ${off} 条在图外` : ""}`,
+    noResults: "没有结果",
+    noRecords: "暂无记录",
+    notFound: (q, tab) => `没有找到与「${q}」相关的${tab}。`,
+    emptyEvents: "还没有事件。经由代理或 MCP 聊天攒够轮数后会自动抽取。",
+    emptyFacts: "还没有事实。对话中出现地名、偏好等信息后会自动抽取。",
+    emptyEntities: "还没有认出的人物。对话中提到人物后会自动建立档案。",
+    noSummary: "（无摘要）",
+    conf: "置信",
+    impact: "影响",
+    cost: "成本",
+    aliases: "别名",
+    derivedReadOnly: "派生 · 只读",
+    mTier: "层级", mTime: "时间", mWeight: "权重", mPinned: "置顶", mYes: "是", mNo: "否",
+    mSession: "会话", mKeywords: "关键词", mRaw: "原文预览", mSiblings: "同会话事件",
+    mConf: "置信度", mOwner: "所属人物", mType: "类型", mRelFacts: "相关事实", mTraits: "特征", mRole: "角色",
+    loading: "正在读取记忆",
+    errTitle: "连不上记忆内核",
+    errBody: "请检查 hippo serve 或插件是否已启用，稍后重试。",
+    retry: "重试",
+    emptyTitle: "还没有记忆",
+    emptyNoKey: "请先配置 API key（OPENAI_API_KEY / DEEPSEEK_API_KEY）或通过 CLI / MCP 写入记忆。",
+    emptyWait: "开始聊天几轮，海马体会自动抽取事件、事实与人物；这里会随之生长出三层记忆场。",
+    loadFail: "读取失败：",
+    doubtsChip: "存疑池",
+  },
+};
+
+function detectLang() {
+  const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+  if (q === "en" || q === "zh") return q;
+  try {
+    const saved = localStorage.getItem("hippo.board.lang");
+    if (saved === "en" || saved === "zh") return saved;
+  } catch {}
+  return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+}
+let LANG = detectLang();
+const T = () => I18N[LANG] || I18N.en;
+
 // ---------- 常量 ----------
-// 海马体自己的三层：持久记忆层 / 重点标注层 / 遗忘权重池；存疑池外挂。
 const LAYER_INDEX = { persistent: 0, pinned: 1, forgotten: 2 };
-const LAYER_NAME = ["持久记忆", "重点标注", "遗忘权重池"];
 const LAYER_EN = ["PERSISTENT", "PINNED", "FORGETTING"];
-const KIND_LABEL = { event: "事件", fact: "事实", trait: "特征", entity: "人物", turn: "原话", doubt: "存疑" };
 const TIER_NAME = { 1: "hot", 2: "warm", 3: "cold" };
-const TIER_LABEL = { hot: "hot · 热", warm: "warm · 温", cold: "cold · 冷" };
 const TAB_OF_KIND = { event: "events", fact: "facts", entity: "entities", trait: "entities", turn: "events", doubt: "doubts" };
-const TAB_TITLE = { events: "事件", facts: "事实", entities: "人物", doubts: "存疑池", qq: "QQ 接入", status: "状态" };
+
+function applyStaticI18n() {
+  const t = T();
+  document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
+  document.title = t.pageTitle;
+  const bt = $("boardTitle"); if (bt) bt.textContent = t.title;
+  const bl = $("btnLang"); if (bl) bl.textContent = t.switchBtn;
+  const bc = $("btnCollapse"); if (bc) bc.textContent = t.close;
+  const qEl = $("q"); if (qEl) qEl.placeholder = t.searchPh;
+  const fs = $("btnFocusSearch"); if (fs) fs.textContent = t.searchBtn;
+  const bg = $("btnGraph"); if (bg) bg.textContent = t.fullGraph;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const k = el.getAttribute("data-i18n");
+    if (k && t[k]) el.textContent = t[k];
+  });
+  document.querySelectorAll(".nav-item").forEach((b) => {
+    const tab = b.dataset.tab;
+    const lbl = b.querySelector(".nav-label");
+    if (lbl && t.tabs[tab]) lbl.textContent = t.tabs[tab];
+  });
+}
 
 // ---------- 数据源：http(s) 同源；file:// 或 ?api= 时指向内核端口 ----------
 const API = (() => {
   const q = new URLSearchParams(location.search).get("api");
   if (q) return q.replace(/\/+$/, "");
   if (location.protocol === "http:" || location.protocol === "https:") return "";
-  return "http://127.0.0.1:8766"; // file:// 直开时连内核默认端口
+  return "http://127.0.0.1:8787";
 })();
 
 // ---------- 工具 ----------
@@ -2140,7 +2288,7 @@ const state = {
   data: null,
   tab: "events",
   query: "",
-  detailId: null,      // 详情视图对应的节点 id（event:3 / entity:5 …）
+  detailId: null,
   expanded: false,
   fingerprint: "",
   autoRotate: true,
@@ -2155,13 +2303,13 @@ let engine = null;
 try {
   engine = new NeuralEngine(canvas, tip, {
     reducedMotion: reducedMotion(),
-    layerCaptions: ["语义 SEMANTIC", "情节 EPISODIC", "工作 WORKING"],
+    layerCaptions: T().layerCaptions,
     onSelect: (id) => onFieldSelect(id),
   });
 } catch (err) {
   const p = document.createElement("p");
   p.className = "field-fallback";
-  p.textContent = "此环境无法绘制神经图。右侧列表仍可检索全部记忆。";
+  p.textContent = "Canvas 2D unavailable. Use the right inspector panel to search memories.";
   wrap.appendChild(p);
   canvas.remove();
 }
@@ -2177,8 +2325,6 @@ if (engine) {
     new IntersectionObserver((entries) => engine.setVisible(entries.some(e => e.isIntersecting))).observe(wrap);
   }
   engine.start();
-  // 调试/验收用句柄：CDP 测试要读 ringAngle、somaScreen 这些内部量。
-  // 只挂在 window 上，不参与任何业务逻辑。
   window.__hippoBoard = engine;
   if (typeof matchMedia === "function") {
     matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => {
@@ -2190,14 +2336,14 @@ if (engine) {
 
 // ---------- 快照 → 场数据 ----------
 function toField(d) {
-  // 存疑池外挂，不进三维场；只映射三层。
+  const kindMap = T().kind;
   const nodes = (d.nodes || []).filter((n) => LAYER_INDEX[n.layer] !== undefined).map((n) => ({
     id: n.id,
     layer: LAYER_INDEX[n.layer],
     derived: n.kind !== "event",
     weight: Math.max(0.3, Math.min(1, Number(n.priority) || 0.5)),
     label: String(n.content || ""),
-    kindLabel: KIND_LABEL[n.kind] || n.kind,
+    kindLabel: kindMap[n.kind] || n.kind,
     kind: n.kind,
   }));
   const edges = (d.edges || []).map((e) => ({ source: e.source, target: e.target }));
@@ -2208,7 +2354,7 @@ function layerCounts(d) {
   const c = [0, 0, 0];
   for (const n of d.nodes || []) {
     const i = LAYER_INDEX[n.layer];
-    if (i !== undefined) c[i]++;   // 存疑池外挂，不计入三层
+    if (i !== undefined) c[i]++;
   }
   return c;
 }
@@ -2231,52 +2377,55 @@ function findRecord(id) {
 
 // ---------- 渲染：副标题 / 仪表条 ----------
 function renderHead(d) {
+  const t = T();
   const c = d.counts || {};
   const nodes = (d.nodes || []).length, edges = (d.edges || []).length;
-  $("sub").textContent = `${nodes} 个节点 · ${edges} 条关联 · 事件 ${c.events ?? 0} / 事实 ${c.facts ?? 0} / 人物 ${c.entities ?? 0} / 存疑 ${c.doubts ?? 0}`;
+  $("sub").textContent = t.sub(nodes, edges, c);
   const extractStatus = $("extractStatus");
   extractStatus.hidden = d.extraction_configured !== false;
-  extractStatus.textContent = d.extraction_configured === false ? "未配置 API key：仅保存对话，暂不自动提取记忆。" : "";
-  const t = d.tiers || {};
+  extractStatus.textContent = d.extraction_configured === false ? t.noKeyWarn : "";
+  const navQQ = $("navQQ");
+  if (navQQ) navQQ.hidden = Boolean(d.standalone);
+  const ti = d.tiers || {};
   const layers = layerCounts(d);
   $("console").innerHTML = `
     <div class="console-cell console-intro">
       <span class="console-kicker">HIPPO / MEMORY</span>
-      <strong>记忆总览</strong>
-      <span class="console-muted">${esc(baseName(d.db))} · 轮次 ${c.turns ?? 0}</span>
+      <strong>${esc(t.overview)}</strong>
+      <span class="console-muted">${esc(baseName(d.db))} · ${esc(t.turnsLabel(c.turns ?? 0))}</span>
     </div>
     <div class="console-cell">
-      <span class="console-label">事件 <small>EVENTS</small></span>
+      <span class="console-label">${esc(t.evLabel)} <small>EVENTS</small></span>
       <strong class="console-number console-amber">${c.events ?? "—"}</strong>
-      <span class="console-muted">hot ${t.hot ?? 0} · warm ${t.warm ?? 0} · cold ${t.cold ?? 0}</span>
+      <span class="console-muted">hot ${ti.hot ?? 0} · warm ${ti.warm ?? 0} · cold ${ti.cold ?? 0}</span>
     </div>
     <div class="console-cell">
-      <span class="console-label">事实 <small>FACTS</small></span>
+      <span class="console-label">${esc(t.factLabel)} <small>FACTS</small></span>
       <strong class="console-number console-blue">${c.facts ?? "—"}</strong>
-      <span class="console-muted">当前有效</span>
+      <span class="console-muted">${esc(t.activeNow)}</span>
     </div>
     <div class="console-cell">
-      <span class="console-label">人物 <small>ENTITIES</small></span>
+      <span class="console-label">${esc(t.entLabel)} <small>ENTITIES</small></span>
       <strong class="console-number">${c.entities ?? "—"}</strong>
-      <span class="console-muted">已识别</span>
+      <span class="console-muted">${esc(t.recognized)}</span>
     </div>
     <div class="console-cell console-layers">
-      <span class="console-label">三层节点 <small>IN VIEW</small></span>
+      <span class="console-label">${esc(t.layersLabel)} <small>IN VIEW</small></span>
       <div class="console-layer-list">
-        ${layers.map((n, i) => `<span data-layer="${i}"><i></i>${LAYER_NAME[i]}<b>${n}</b></span>`).join("")}
+        ${layers.map((n, i) => `<span data-layer="${i}"><i></i>${esc(t.layers[i])}<b>${n}</b></span>`).join("")}
       </div>
     </div>
     <div class="console-cell">
-      <span class="console-label">关联 <small>EDGES</small></span>
+      <span class="console-label">${esc(t.edgeLabel)} <small>EDGES</small></span>
       <strong class="console-number console-cyan">${edges}</strong>
-      <span class="console-muted">图中真实关联</span>
+      <span class="console-muted">${esc(t.realEdges)}</span>
     </div>`;
   for (const [k, v] of [["events", c.events], ["facts", c.facts], ["entities", c.entities], ["doubts", c.doubts]]) {
     const el = document.querySelector(`[data-count="${k}"]`);
     if (el) el.textContent = v ?? "";
   }
   if (engine) {
-    engine.opts.layerCaptions = layers.map((n, i) => `${LAYER_NAME[i]} ${LAYER_EN[i]} · ${n}`);
+    engine.opts.layerCaptions = layers.map((n, i) => `${t.layerCaptions[i]} · ${n}`);
     engine.invalidate();
   }
 }
@@ -2309,17 +2458,13 @@ function mark(text) {
 }
 
 function renderList() {
+  const t = T();
   const body = $("inspBody");
-  // QQ 接入 / 状态是表单而不是记忆列表：单独渲染，不参与搜索高亮。
   if (state.tab === "qq") { renderQQ(); return; }
   if (state.tab === "status") { renderStatus(); return; }
   const items = filteredItems();
   const q = state.query.trim();
-  const total = state.data
-    ? (state.tab === "events" ? (state.data.events || []).length : state.tab === "facts" ? (state.data.facts || []).length : (state.data.entities || []).length)
-    : 0;
 
-  // 搜索高亮同步到三维场
   let inField = 0;
   if (engine) {
     if (!q) { engine.setHighlight(null); }
@@ -2331,15 +2476,15 @@ function renderList() {
 
   let html = "";
   if (q) {
-    html += `<p class="result-count">${items.length} 条结果${inField < items.length ? ` · ${items.length - inField} 条在图外` : ""}</p>`;
+    html += `<p class="result-count">${esc(t.results(items.length, items.length - inField))}</p>`;
   }
   if (!items.length) {
     const emptyText = q
-      ? `没有找到与「${esc(q)}」相关的${TAB_TITLE[state.tab]}。`
-      : state.tab === "events" ? "还没有事件。在 DSH 里正常聊天，攒够轮数后自动抽取。"
-      : state.tab === "facts" ? "还没有事实。对话中出现地名、偏好等信息后会自动抽取。"
-      : "还没有认出的人物。对话中提到人物后会自动建立档案。";
-    html += `<div class="status"><p class="status-title">${q ? "没有结果" : "暂无记录"}</p><p class="status-body">${emptyText}</p></div>`;
+      ? t.notFound(esc(q), t.tabs[state.tab])
+      : state.tab === "events" ? t.emptyEvents
+      : state.tab === "facts" ? t.emptyFacts
+      : t.emptyEntities;
+    html += `<div class="status"><p class="status-title">${esc(q ? t.noResults : t.noRecords)}</p><p class="status-body">${emptyText}</p></div>`;
     body.innerHTML = html;
     return;
   }
@@ -2352,7 +2497,7 @@ function renderList() {
       const kws = String(e.keywords || "").split(/\s+/).filter(Boolean).slice(0, 4);
       html += `<li><button type="button" class="row" data-id="${esc(id)}" data-tier="${tier}" aria-current="${state.detailId === id}">
         <span class="row-lead"><span class="badge" data-tier="${tier}">${tier}</span><span class="row-meta">${fmtTime(e.event_time)}</span>${e.pinned ? '<span class="badge badge-muted">pin</span>' : ""}</span>
-        <span class="row-text">${mark(e.summary || e.raw_preview || "（无摘要）")}</span>
+        <span class="row-text">${mark(e.summary || e.raw_preview || t.noSummary)}</span>
         ${kws.length ? `<span class="row-meta">${kws.map((k) => `<span class="kw">${esc(k)}</span>`).join(" ")}</span>` : ""}
       </button></li>`;
     } else if (it.type === "fact") {
@@ -2360,17 +2505,17 @@ function renderList() {
       const id = `fact:${f.key}`;
       const owner = (state.data.entities || []).find((en) => en.id === f.entity_id);
       html += `<li><button type="button" class="row" data-id="${esc(id)}" aria-current="${state.detailId === id}">
-        <span class="row-lead"><span class="badge" data-layer="0">事实</span><span class="row-meta">${esc(f.key)}</span>${owner ? `<span class="row-meta">· ${esc(owner.canonical)}</span>` : ""}</span>
+        <span class="row-lead"><span class="badge" data-layer="0">${esc(t.kind.fact)}</span><span class="row-meta">${esc(f.key)}</span>${owner ? `<span class="row-meta">· ${esc(owner.canonical)}</span>` : ""}</span>
         <span class="row-text row-text-1">${mark(f.value)}</span>
-        <span class="row-meta">置信 ${fmtConf(f.confidence)}</span>
+        <span class="row-meta">${esc(t.conf)} ${fmtConf(f.confidence)}</span>
       </button></li>`;
     } else if (it.type === "doubt") {
       const x = it.x;
       const id = `doubt:${x.id}`;
       html += `<li><button type="button" class="row" data-id="${esc(id)}" aria-current="${state.detailId === id}">
-        <span class="row-lead"><span class="badge" data-layer="1">存疑</span><span class="row-meta">${esc(x.session || "")}</span></span>
+        <span class="row-lead"><span class="badge" data-layer="1">${esc(t.kind.doubt)}</span><span class="row-meta">${esc(x.session || "")}</span></span>
         <span class="row-text">${mark(x.question)}</span>
-        <span class="row-meta">影响 ${fmtConf(x.impact)} · 成本 ${fmtConf(x.cost)}</span>
+        <span class="row-meta">${esc(t.impact)} ${fmtConf(x.impact)} · ${esc(t.cost)} ${fmtConf(x.cost)}</span>
       </button></li>`;
     } else {
       const en = it.en;
@@ -2379,8 +2524,8 @@ function renderList() {
       html += `<li><button type="button" class="row" data-id="${esc(id)}" aria-current="${state.detailId === id}">
         <span class="row-lead"><span class="avatar">${esc(String(en.canonical || "?").slice(0, 1))}</span>
           <span style="min-width:0"><span class="row-text row-text-1">${mark(en.canonical)}</span>
-          <span class="row-meta">${esc(en.type || "person")} · 置信 ${fmtConf(en.confidence)}</span></span></span>
-        ${aliases.length ? `<span class="row-meta">别名 ${aliases.map(esc).join("、")}</span>` : ""}
+          <span class="row-meta">${esc(en.type || "person")} · ${esc(t.conf)} ${fmtConf(en.confidence)}</span></span></span>
+        ${aliases.length ? `<span class="row-meta">${esc(t.aliases)} ${aliases.map(esc).join(", ")}</span>` : ""}
       </button></li>`;
     }
   }
@@ -2395,6 +2540,7 @@ function metaRow(k, v, mono) {
 }
 
 function renderDetail(id) {
+  const t = T();
   const body = $("inspBody");
   const found = findRecord(id);
   if (!found || !found.node) { state.detailId = null; renderList(); return; }
@@ -2403,31 +2549,30 @@ function renderDetail(id) {
   const layer = LAYER_INDEX[node.layer];
   const d = state.data;
   const head = `<div class="detail-head">
-    <button type="button" class="icon-btn" id="btnBack" aria-label="返回列表">${ICON.back}</button>
-    <span class="chip" data-layer="${isDoubt ? 1 : layer}"><i class="dot"></i>${isDoubt ? "存疑池" : LAYER_NAME[layer]}</span>
-    <span class="kind-label">${KIND_LABEL[kind] || kind}</span>
+    <button type="button" class="icon-btn" id="btnBack" aria-label="Back">${ICON.back}</button>
+    <span class="chip" data-layer="${isDoubt ? 1 : layer}"><i class="dot"></i>${esc(isDoubt ? t.doubtsChip : t.layers[layer])}</span>
+    <span class="kind-label">${esc(t.kind[kind] || kind)}</span>
     <span class="spacer"></span>
-    ${node.derived ? '<span class="badge badge-muted">派生 · 只读</span>' : ""}
+    ${node.derived ? `<span class="badge badge-muted">${esc(t.derivedReadOnly)}</span>` : ""}
   </div>`;
 
   let main = "", meta = "", extra = "";
   if (kind === "event" && record) {
     const e = record;
     const tier = TIER_NAME[e.tier] || "warm";
-    main = `<div class="content">${esc(e.summary || e.raw_preview || "（无摘要）")}</div>`;
+    main = `<div class="content">${esc(e.summary || e.raw_preview || t.noSummary)}</div>`;
     meta = '<dl class="meta">'
-      + metaRow("层级", `<span class="badge" data-tier="${tier}">${TIER_LABEL[tier]}</span>`)
-      + metaRow("时间", esc(fmtTime(e.event_time)))
-      + metaRow("权重", Number(e.weight || 0).toFixed(2))
-      + metaRow("置顶", e.pinned ? "是" : "否")
-      + metaRow("会话", esc(e.session || "—"), true)
-      + (e.keywords ? metaRow("关键词", String(e.keywords).split(/\s+/).filter(Boolean).map((k) => `<span class="kw">${esc(k)}</span>`).join(" ")) : "")
+      + metaRow(t.mTier, `<span class="badge" data-tier="${tier}">${esc(t.tier[tier])}</span>`)
+      + metaRow(t.mTime, esc(fmtTime(e.event_time)))
+      + metaRow(t.mWeight, Number(e.weight || 0).toFixed(2))
+      + metaRow(t.mPinned, e.pinned ? t.mYes : t.mNo)
+      + metaRow(t.mSession, esc(e.session || "—"), true)
+      + (e.keywords ? metaRow(t.mKeywords, String(e.keywords).split(/\s+/).filter(Boolean).map((k) => `<span class="kw">${esc(k)}</span>`).join(" ")) : "")
       + "</dl>";
-    if (e.raw_preview) extra += `<section class="section"><h3 class="section-h">原文预览</h3><div class="content">${esc(e.raw_preview)}</div></section>`;
-    // 同会话的相邻事件（真实关联）
+    if (e.raw_preview) extra += `<section class="section"><h3 class="section-h">${esc(t.mRaw)}</h3><div class="content">${esc(e.raw_preview)}</div></section>`;
     const siblings = (d.events || []).filter((x) => x.session === e.session && x.id !== e.id).slice(0, 6);
     if (siblings.length) {
-      extra += `<section class="section"><h3 class="section-h">同会话事件 · ${siblings.length}</h3><ul class="list">`
+      extra += `<section class="section"><h3 class="section-h">${esc(t.mSiblings)} · ${siblings.length}</h3><ul class="list">`
         + siblings.map((x) => `<li><button type="button" class="row" data-id="event:${x.id}" data-tier="${TIER_NAME[x.tier] || "warm"}">
             <span class="row-meta">${fmtTime(x.event_time)}</span>
             <span class="row-text row-text-1">${esc(x.summary || x.raw_preview || "")}</span>
@@ -2439,48 +2584,48 @@ function renderDetail(id) {
     const owner = (d.entities || []).find((en) => en.id === f.entity_id);
     main = `<div class="content">${esc(f.key)} = ${esc(f.value)}</div>`;
     meta = '<dl class="meta">'
-      + metaRow("置信度", fmtConf(f.confidence))
-      + (owner ? metaRow("所属人物", `<button type="button" class="btn" style="min-height:30px;padding:0 10px" data-jump="entity:${owner.id}">${esc(owner.canonical)}</button>`) : "")
-      + metaRow("会话", esc(f.session || "—"), true)
+      + metaRow(t.mConf, fmtConf(f.confidence))
+      + (owner ? metaRow(t.mOwner, `<button type="button" class="btn" style="min-height:30px;padding:0 10px" data-jump="entity:${owner.id}">${esc(owner.canonical)}</button>`) : "")
+      + metaRow(t.mSession, esc(f.session || "—"), true)
       + "</dl>";
   } else if (kind === "doubt" && record) {
     const x = record;
     main = `<div class="content">${esc(x.question)}</div>`;
     meta = '<dl class="meta">'
-      + metaRow("影响", fmtConf(x.impact))
-      + metaRow("成本", fmtConf(x.cost))
-      + metaRow("会话", esc(x.session || "—"), true)
+      + metaRow(t.impact, fmtConf(x.impact))
+      + metaRow(t.cost, fmtConf(x.cost))
+      + metaRow(t.mSession, esc(x.session || "—"), true)
       + "</dl>";
   } else if (kind === "entity" && record) {
     const en = record;
     main = `<div class="content">${esc(en.canonical)}</div>`;
     meta = '<dl class="meta">'
-      + metaRow("类型", esc(en.type || "person"))
-      + metaRow("置信度", fmtConf(en.confidence))
-      + (en.aliases ? metaRow("别名", esc(en.aliases)) : "")
+      + metaRow(t.mType, esc(en.type || "person"))
+      + metaRow(t.mConf, fmtConf(en.confidence))
+      + (en.aliases ? metaRow(t.aliases, esc(en.aliases)) : "")
       + "</dl>";
     const facts = (d.facts || []).filter((f) => f.entity_id === en.id);
     if (facts.length) {
-      extra += `<section class="section"><h3 class="section-h">相关事实 · ${facts.length}</h3><ul class="list">`
+      extra += `<section class="section"><h3 class="section-h">${esc(t.mRelFacts)} · ${facts.length}</h3><ul class="list">`
         + facts.map((f) => `<li><button type="button" class="row" data-id="fact:${esc(f.key)}">
-            <span class="row-lead"><span class="badge" data-layer="0">事实</span><span class="row-meta">${esc(f.key)}</span></span>
+            <span class="row-lead"><span class="badge" data-layer="0">${esc(t.kind.fact)}</span><span class="row-meta">${esc(f.key)}</span></span>
             <span class="row-text row-text-1">${esc(f.value)}</span>
           </button></li>`).join("")
         + "</ul></section>";
     }
     const traits = (d.nodes || []).filter((n) => n.kind === "trait" && n.entity_id === en.id);
     if (traits.length) {
-      extra += `<section class="section"><h3 class="section-h">特征 · ${traits.length}</h3><ul class="list">`
-        + traits.map((t) => `<li><button type="button" class="row" data-id="${esc(t.id)}">
-            <span class="row-text">${esc(t.content)}</span>
+      extra += `<section class="section"><h3 class="section-h">${esc(t.mTraits)} · ${traits.length}</h3><ul class="list">`
+        + traits.map((tr) => `<li><button type="button" class="row" data-id="${esc(tr.id)}">
+            <span class="row-text">${esc(tr.content)}</span>
           </button></li>`).join("")
         + "</ul></section>";
     }
   } else if (kind === "trait") {
     main = `<div class="content">${esc(node.content)}</div>`;
-    meta = '<dl class="meta">' + metaRow("置信度", fmtConf((node.priority || 1) / 2)) + "</dl>";
+    meta = '<dl class="meta">' + metaRow(t.mConf, fmtConf((node.priority || 1) / 2)) + "</dl>";
     const owner = (d.entities || []).find((en) => en.id === node.entity_id);
-    if (owner) extra = `<section class="section"><h3 class="section-h">所属人物</h3><ul class="list"><li>
+    if (owner) extra = `<section class="section"><h3 class="section-h">${esc(t.mOwner)}</h3><ul class="list"><li>
       <button type="button" class="row" data-id="entity:${owner.id}">
         <span class="row-lead"><span class="avatar">${esc(owner.canonical.slice(0, 1))}</span>
         <span class="row-text row-text-1">${esc(owner.canonical)}</span></span>
@@ -2488,16 +2633,9 @@ function renderDetail(id) {
   } else if (kind === "turn" && record) {
     main = `<div class="content">${esc(record.content)}</div>`;
     meta = '<dl class="meta">'
-      + metaRow("时间", esc(fmtTime(record.ts)))
-      + metaRow("角色", esc(record.role || "user"))
-      + metaRow("会话", esc(record.session || "—"), true)
-      + "</dl>";
-  } else if (kind === "doubt" && record) {
-    main = `<div class="content">${esc(record.question)}</div>`;
-    meta = '<dl class="meta">'
-      + metaRow("影响", fmtConf(record.impact))
-      + metaRow("成本", fmtConf(record.cost))
-      + metaRow("会话", esc(record.session || "—"), true)
+      + metaRow(t.mTime, esc(fmtTime(record.ts)))
+      + metaRow(t.mRole, esc(record.role || "user"))
+      + metaRow(t.mSession, esc(record.session || "—"), true)
       + "</dl>";
   } else {
     main = `<div class="content">${esc(node.content)}</div>`;
@@ -2558,34 +2696,34 @@ function setExpanded(on) {
 }
 
 function syncNav() {
+  const t = T();
   document.querySelectorAll(".nav-item").forEach((b) => {
     b.setAttribute("aria-current", state.expanded && !state.detailId && b.dataset.tab === state.tab ? "page" : "false");
   });
-  $("drawerTitle").textContent = TAB_TITLE[state.tab] + (state.detailId ? " · 详情" : "");
+  $("drawerTitle").textContent = t.tabs[state.tab] + (state.detailId ? t.detailSuffix : "");
 }
 
 // ---------- 覆盖层（加载 / 错误 / 空库） ----------
 function showOverlay(kind, detail) {
+  const t = T();
   const ov = $("overlay");
   if (!kind) { ov.hidden = true; ov.innerHTML = ""; if (engine) engine.setDimmed(false); return; }
   ov.hidden = false;
   if (engine) engine.setDimmed(true);
   if (kind === "loading") {
-    ov.innerHTML = `<div class="status-card"><span class="spinner"></span><p class="status-title">正在读取记忆</p></div>`;
+    ov.innerHTML = `<div class="status-card"><span class="spinner"></span><p class="status-title">${esc(t.loading)}</p></div>`;
   } else if (kind === "error") {
     ov.innerHTML = `<div class="status-card">
       <span class="status-icon">${ICON.alert}</span>
-      <p class="status-title">连不上记忆内核</p>
-      <p class="status-body">${esc(detail || "")}<br>请检查插件是否已启用，重启 DSH 后再重试。</p>
-      <p style="margin:12px 0 0"><button type="button" class="btn btn-primary" id="btnRetry">重试</button></p>
+      <p class="status-title">${esc(t.errTitle)}</p>
+      <p class="status-body">${esc(detail || "")}<br>${esc(t.errBody)}</p>
+      <p style="margin:12px 0 0"><button type="button" class="btn btn-primary" id="btnRetry">${esc(t.retry)}</button></p>
     </div>`;
     $("btnRetry").addEventListener("click", () => load());
   } else if (kind === "empty") {
     ov.innerHTML = `<div class="status-card">
-      <p class="status-title">还没有记忆</p>
-      <p class="status-body">${state.data && state.data.extraction_configured === false
-        ? "请先在 DSH 中配置 DeepSeek API key 并重启，再开始聊天。"
-        : "在 DSH 里聊天几轮，海马体会自动抽取事件、事实与人物；<br>这里会随之生长出三层记忆场。"}</p>
+      <p class="status-title">${esc(t.emptyTitle)}</p>
+      <p class="status-body">${state.data && state.data.extraction_configured === false ? esc(t.emptyNoKey) : esc(t.emptyWait)}</p>
     </div>`;
   }
 }
@@ -2611,7 +2749,7 @@ async function load(manual) {
     if (engine && changed) {
       const f = toField(d);
       engine.setData(f.nodes, f.edges);
-      engine.setDoubts(d.doubts || []);   // 存疑池星环（外挂，真实数据）
+      engine.setDoubts(d.doubts || []);
     }
     if (state.detailId) {
       const found = findRecord(state.detailId);
@@ -2623,7 +2761,7 @@ async function load(manual) {
   } catch (err) {
     state.failed = true;
     if (first || manual) showOverlay("error", String(err && err.message || err));
-    $("sub").textContent = "读取失败：" + (err && err.message || err);
+    $("sub").textContent = T().loadFail + (err && err.message || err);
   }
 }
 
@@ -2933,48 +3071,50 @@ function statusRow(label, value, hint = "") {
 function renderStatus() {
   const body = $("inspBody");
   const d = statusState.data;
+  const en = LANG === "en";
   if (!d) {
-    body.innerHTML = `<p class="qq-note">${esc(statusState.error || "正在读取…")}</p>`;
+    body.innerHTML = `<p class="qq-note">${esc(statusState.error || (en ? "Loading…" : "正在读取…"))}</p>`;
     bindStatusButtons();
     return;
   }
   const last = d.last_extract;
   const lastText = last
-    ? `${last.status}${last.n_events ? ` · ${last.n_events} 条` : ""}${last.error ? ` · ${last.error}` : ""}`
-    : "还没有抽取记录";
+    ? `${last.status}${last.n_events ? (en ? ` · ${last.n_events} events` : ` · ${last.n_events} 条`) : ""}${last.error ? ` · ${last.error}` : ""}`
+    : (en ? "No extraction runs yet" : "还没有抽取记录");
   const coverage = d.turns ? Math.round((d.digests / Math.max(1, d.sessions)) * 100) : 0;
   let html = `<div class="st-wrap">
     <div class="qq-status">
-      <span class="badge ${d.extract_configured ? "badge-ok" : "badge-muted"}">${d.extract_configured ? "抽取已配置" : "未配置 API key"}</span>
-      <span class="row-meta">${d.digest_enabled ? "自动摘要开" : "自动摘要关"}</span>
+      <span class="badge ${d.extract_configured ? "badge-ok" : "badge-muted"}">${d.extract_configured ? (en ? "Extraction Ready" : "抽取已配置") : (en ? "No API Key" : "未配置 API key")}</span>
+      <span class="row-meta">${d.digest_enabled ? (en ? "Auto Digest ON" : "自动摘要开") : (en ? "Auto Digest OFF" : "自动摘要关")}</span>
     </div>
     ${statusState.error ? `<p class="qq-error">${esc(statusState.error)}</p>` : ""}
-    <h4 class="qq-h4">抽取队列</h4>
-    ${statusRow("待抽取对话", `${d.turns_pending} 条`, d.turns_pending ? "下次抽取会带上" : "已全部抽完")}
-    ${statusRow("已记录对话", `${d.turns} 条 / ${d.sessions} 个会话`)}
-    ${statusRow("最近一次抽取", lastText, last ? `耗时 ${last.latency_ms ?? "-"}ms · ¥${((last.cost ?? 0)).toFixed(4)}` : "")}
-    <h4 class="qq-h4">记忆</h4>
-    ${statusRow("事件", `${d.events} 条`)}
-    ${statusRow("事实 / 特征 / 存疑", `${d.facts} / ${d.traits} / ${d.doubts}`)}
-    ${statusRow("会话摘要", `${d.digests} 条`, `覆盖 ${Math.min(100, coverage)}% 的会话`)}
-    <h4 class="qq-h4">运行</h4>
-    ${statusRow("内核版本", d.version || "-")}
-    ${statusRow("库", baseName(d.db))}
-    ${statusRow("抽取模型", d.extract_model || "-")}
+    <h4 class="qq-h4">${en ? "Extraction Queue" : "抽取队列"}</h4>
+    ${statusRow(en ? "Pending Turns" : "待抽取对话", en ? `${d.turns_pending}` : `${d.turns_pending} 条`, d.turns_pending ? (en ? "Included in next run" : "下次抽取会带上") : (en ? "All caught up" : "已全部抽完"))}
+    ${statusRow(en ? "Recorded Turns" : "已记录对话", en ? `${d.turns} turns / ${d.sessions} sessions` : `${d.turns} 条 / ${d.sessions} 个会话`)}
+    ${statusRow(en ? "Last Extraction" : "最近一次抽取", lastText, last ? `${last.latency_ms ?? "-"}ms · ¥${((last.cost ?? 0)).toFixed(4)}` : "")}
+    <h4 class="qq-h4">${en ? "Memory Store" : "记忆"}</h4>
+    ${statusRow(en ? "Events" : "事件", en ? `${d.events}` : `${d.events} 条`)}
+    ${statusRow(en ? "Facts / Traits / Doubts" : "事实 / 特征 / 存疑", `${d.facts} / ${d.traits} / ${d.doubts}`)}
+    ${statusRow(en ? "Session Digests" : "会话摘要", en ? `${d.digests}` : `${d.digests} 条`, en ? `${Math.min(100, coverage)}% session coverage` : `覆盖 ${Math.min(100, coverage)}% 的会话`)}
+    <h4 class="qq-h4">${en ? "Runtime" : "运行"}</h4>
+    ${statusRow(en ? "Kernel Version" : "内核版本", d.version || "-")}
+    ${statusRow(en ? "Database" : "库", baseName(d.db))}
+    ${statusRow(en ? "Extract Model" : "抽取模型", d.extract_model || "-")}
     <div class="qq-actions">
-      <button type="button" class="btn" id="stReload">刷新</button>
-      <button type="button" class="btn" id="stMaintain">立即维护</button>
+      <button type="button" class="btn" id="stReload">${en ? "Refresh" : "刷新"}</button>
+      <button type="button" class="btn" id="stMaintain">${en ? "Run Maintenance" : "立即维护"}</button>
     </div>
     <p class="qq-note" id="stMaintainNote"></p>
-    <h4 class="qq-h4">备份</h4>
+    <h4 class="qq-h4">${en ? "Backups" : "备份"}</h4>
     <div class="qq-actions">
-      <button type="button" class="btn" id="stBackup">立即备份</button>
-      <button type="button" class="btn" id="stBackupList">刷新备份列表</button>
+      <button type="button" class="btn" id="stBackup">${en ? "Backup Now" : "立即备份"}</button>
+      <button type="button" class="btn" id="stBackupList">${en ? "List Backups" : "刷新备份列表"}</button>
     </div>
     <p class="qq-note" id="stBackupNote"></p>
     <ul class="bk-list" id="stBackupItems"></ul>
-    <p class="qq-note">这里显示的是真实队列：待抽取为 0 表示当前没有积压；"最近一次抽取"为 ${
-      ""}<code>skipped/degraded</code> 时说明模型或预筛跳过了那个窗口，不是故障。</p>
+    <p class="qq-note">${en
+      ? 'Live queue status: 0 pending means no backlog; <code>skipped/degraded</code> means prescreen or model skipped that window (not an error).'
+      : '这里显示的是真实队列：待抽取为 0 表示当前没有积压；"最近一次抽取"为 <code>skipped/degraded</code> 时说明模型或预筛跳过了那个窗口，不是故障。'}</p>
   </div>`;
   body.innerHTML = html;
   bindStatusButtons();
@@ -2994,18 +3134,19 @@ function bindStatusButtons() {
 async function runBackup() {
   const note = $("stBackupNote");
   const btn = $("stBackup");
+  const en = LANG === "en";
   if (!note || !btn) return;
   btn.disabled = true;
-  note.textContent = "备份中…";
+  note.textContent = en ? "Backing up…" : "备份中…";
   try {
     const res = await fetch(`${API}/backup`, { method: "POST" });
     const body = await res.json();
     note.textContent = body.ok
-      ? `已备份：${body.name}（${Math.round(body.size / 1024)} KB，共 ${body.count} 份）`
-      : `备份失败：${body.error || res.status}`;
+      ? (en ? `Saved: ${body.name} (${Math.round(body.size / 1024)} KB, ${body.count} total)` : `已备份：${body.name}（${Math.round(body.size / 1024)} KB，共 ${body.count} 份）`)
+      : (en ? `Backup failed: ${body.error || res.status}` : `备份失败：${body.error || res.status}`);
     await loadBackups();
   } catch (err) {
-    note.textContent = `备份失败：${err.message}`;
+    note.textContent = (en ? "Backup failed: " : "备份失败：") + err.message;
   } finally {
     btn.disabled = false;
   }
@@ -3014,69 +3155,74 @@ async function runBackup() {
 async function loadBackups() {
   const list = $("stBackupItems");
   const note = $("stBackupNote");
+  const en = LANG === "en";
   if (!list) return;
   try {
     const res = await fetch(`${API}/backups`);
     const body = await res.json();
-    if (!body.ok) { if (note) note.textContent = `读取备份失败：${body.error || res.status}`; return; }
+    if (!body.ok) { if (note) note.textContent = (en ? "Failed to list backups: " : "读取备份失败：") + (body.error || res.status); return; }
     if (!body.items.length) {
-      list.innerHTML = '<li class="bk-empty">还没有备份</li>';
-      if (note) note.textContent = `备份目录：${body.dir}`;
+      list.innerHTML = `<li class="bk-empty">${en ? "No backups yet" : "还没有备份"}</li>`;
+      if (note) note.textContent = (en ? "Dir: " : "备份目录：") + body.dir;
       return;
     }
     list.innerHTML = body.items.map((it) => {
       const when = new Date(it.mtime * 1000).toLocaleString();
       return `<li class="bk-item"><span class="bk-name" title="${esc(it.name)}">${esc(it.name)}</span>
         <span class="bk-meta">${Math.round(it.size / 1024)} KB · ${esc(when)}</span>
-        <button type="button" class="btn bk-restore" data-name="${esc(it.name)}">恢复</button></li>`;
+        <button type="button" class="btn bk-restore" data-name="${esc(it.name)}">${en ? "Restore" : "恢复"}</button></li>`;
     }).join("");
     list.querySelectorAll(".bk-restore").forEach((el) => {
       el.addEventListener("click", () => { void restoreBackup(el.dataset.name || ""); });
     });
-    if (note) note.textContent = `备份目录：${body.dir}`;
+    if (note) note.textContent = (en ? "Dir: " : "备份目录：") + body.dir;
   } catch (err) {
-    if (note) note.textContent = `读取备份失败：${err.message}`;
+    if (note) note.textContent = (en ? "Failed to list backups: " : "读取备份失败：") + err.message;
   }
 }
 
 async function restoreBackup(name) {
   if (!name) return;
-  if (!confirm(`用备份 ${name} 覆盖当前库？
-当前库会改名保留为 .pre-restore-*.bak，恢复后建议重启 DSH。`)) return;
+  const en = LANG === "en";
+  if (!confirm(en
+    ? `Restore database from ${name}?\nCurrent DB will be kept as .pre-restore-*.bak.`
+    : `用备份 ${name} 覆盖当前库？\n当前库会改名保留为 .pre-restore-*.bak，恢复后建议重启服务。`)) return;
   const note = $("stBackupNote");
-  if (note) note.textContent = "恢复中…";
+  if (note) note.textContent = en ? "Restoring…" : "恢复中…";
   try {
     const res = await fetch(`${API}/restore?name=${encodeURIComponent(name)}`, { method: "POST" });
     const body = await res.json();
     if (note) note.textContent = body.ok
-      ? `已恢复。${body.hint || ""}`
-      : `恢复失败：${body.error || res.status}`;
+      ? (en ? `Restored. ${body.hint || ""}` : `已恢复。${body.hint || ""}`)
+      : (en ? `Restore failed: ${body.error || res.status}` : `恢复失败：${body.error || res.status}`);
     if (body.ok) void loadStatus();
   } catch (err) {
-    if (note) note.textContent = `恢复失败：${err.message}`;
+    if (note) note.textContent = (en ? "Restore failed: " : "恢复失败：") + err.message;
   }
 }
 
 async function runMaintain() {
   const note = $("stMaintainNote");
   const btn = $("stMaintain");
+  const en = LANG === "en";
   if (!note || !btn) return;
   btn.disabled = true;
-  note.textContent = "维护中（重算权重 + 本地巩固）…";
+  note.textContent = en ? "Running maintenance (recompute + consolidate)…" : "维护中（重算权重 + 本地巩固）…";
   try {
     const res = await fetch(`${API}/maintain`, { method: "POST" });
     const body = await res.json();
     if (body.ok) {
-      const rec = body.recompute ? `重算：${body.recompute}` : "重算：未到期，跳过";
+      const rec = body.recompute ? (en ? `Recompute: ${body.recompute}` : `重算：${body.recompute}`) : (en ? "Recompute: skipped" : "重算：未到期，跳过");
       const con = body.consolidate && body.consolidate.length
-        ? `巩固：${body.consolidate.length} 个会话` : "巩固：未到期或没有可合并项";
+        ? (en ? `Consolidated: ${body.consolidate.length} sessions` : `巩固：${body.consolidate.length} 个会话`)
+        : (en ? "Consolidate: nothing to merge" : "巩固：未到期或没有可合并项");
       note.textContent = `${rec} · ${con}`;
     } else {
-      note.textContent = `维护失败：${body.error || res.status}`;
+      note.textContent = (en ? "Maintenance failed: " : "维护失败：") + (body.error || res.status);
     }
     void loadStatus();
   } catch (err) {
-    note.textContent = `维护失败：${err.message}`;
+    note.textContent = (en ? "Maintenance failed: " : "维护失败：") + err.message;
   } finally {
     btn.disabled = false;
   }
@@ -3093,7 +3239,27 @@ function stopStatusPoll() {
   if (statusState.timer) { clearInterval(statusState.timer); statusState.timer = null; }
 }
 
+const btnLang = $("btnLang");
+if (btnLang) {
+  btnLang.addEventListener("click", () => {
+    LANG = LANG === "en" ? "zh" : "en";
+    try { localStorage.setItem("hippo.board.lang", LANG); } catch {}
+    applyStaticI18n();
+    syncNav();
+    if (state.data) {
+      renderHead(state.data);
+      if (engine) {
+        const f = toField(state.data);
+        engine.setData(f.nodes, f.edges);
+      }
+      if (state.detailId) renderDetail(state.detailId);
+      else renderList();
+    }
+  });
+}
+
 // ---------- 启动 ----------
+applyStaticI18n();
 syncRotateButton();
 load();
 setInterval(load, 5000);

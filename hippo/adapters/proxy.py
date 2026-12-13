@@ -358,6 +358,7 @@ def create_app(
         if not db_path.exists():
             return {
                 "ok": True,
+                "standalone": True,
                 "extraction_configured": bool(cfg.extract.enabled and cfg.resolve_api_key(None)),
                 "db": str(db_path),
                 "counts": {"events": 0, "facts": 0, "entities": 0, "turns": 0, "doubts": 0},
@@ -370,7 +371,12 @@ def create_app(
             snap = store.board_snapshot()
             snap["db"] = str(db_path)
             has_key = bool(cfg.resolve_api_key(None) or app.state.session_keys)
-            return {"ok": True, "extraction_configured": bool(cfg.extract.enabled and has_key), **snap}
+            return {
+                "ok": True,
+                "standalone": True,
+                "extraction_configured": bool(cfg.extract.enabled and has_key),
+                **snap,
+            }
         except Exception as exc:  # noqa: BLE001
             log.warning("proxy.board.failed", extra={"fields": {"err": repr(exc)}})
             return {"ok": False, "error": repr(exc)}

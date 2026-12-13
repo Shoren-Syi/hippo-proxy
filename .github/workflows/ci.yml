@@ -25,11 +25,12 @@ jobs:
       - name: Run pytest
         run: python -m pytest -q --tb=short -m "not slow"
 
-      - name: Smoke test CLI (init + doctor)
+      - name: Smoke test CLI (init + doctor + mcp)
         run: |
           hippo --version
           hippo init --dir /tmp/hippo-ci-smoke
           hippo doctor --dir /tmp/hippo-ci-smoke
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n' | hippo mcp --dir /tmp/hippo-ci-smoke | grep -q "hippo_recall"
 
   build-check:
     runs-on: ubuntu-latest

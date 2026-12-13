@@ -1152,13 +1152,27 @@ def build_parser() -> argparse.ArgumentParser:
     pm.add_argument("dst", type=int, help="保留的实体 id")
     pm.set_defaults(func=cmd_merge)
 
-    pv = sub.add_parser("serve", help="启动代理（改一行 base_url 就能用）")
+    pv = sub.add_parser("serve", help="启动代理与可视化看板（改一行 base_url 就能用）")
     common(pv)
     pv.add_argument("--host", default="127.0.0.1")
     pv.add_argument("--port", type=int, default=8787)
     pv.add_argument("--log-level", default="info")
     pv.set_defaults(func=cmd_serve)
+
+    pmcp = sub.add_parser("mcp", help="Run stdio MCP server (for Claude Code / Cursor / Codex / Claude Desktop)")
+    common(pmcp)
+    pmcp.add_argument("--session", default="main", help="Default session namespace (default: main)")
+    pmcp.set_defaults(func=cmd_mcp)
     return p
+
+
+def cmd_mcp(args: argparse.Namespace) -> int:
+    """Start the zero-dependency MCP stdio server."""
+    from .adapters.mcp import run_mcp
+
+    cfg = _config_for(args)
+    db = _db_path(args)
+    return run_mcp(db, cfg, session=args.session)
 
 
 def main(argv: list[str] | None = None) -> int:

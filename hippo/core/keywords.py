@@ -25,8 +25,8 @@ from typing import Iterable, Sequence
 # 一条事件命中全部 token，检索排序就退化成按 weight 排，关键词失去意义。
 MAX_KEYWORDS = 8
 
-# 虚词与代词。它们不是"停用词表"意义上的无意义，而是**在所有事件里都出现**，
-# 所以没有区分度。80 条的规模是故意的：再长就会开始误杀真词。
+# 虚词与代词（中英双语）。它们不是"停用词表"意义上的无意义，而是**在所有事件里都出现**，
+# 所以没有区分度。规模克制：再长就会开始误杀真词。
 STOPWORDS = frozenset("""
 的 了 着 是 在 有 和 与 或 也 都 就 还 又 很 太 更 最 不 没 别 被 把 让 给 对 从 向 到
 我 你 他 她 它 我们 你们 他们 她们 咱们 自己 别人 大家 人家
@@ -40,6 +40,12 @@ STOPWORDS = frozenset("""
 说 说了 说道 做 做了 搞 弄 用 用了 想 想了 觉得 感觉 认为 知道 看到 听到
 来 来了 去 去了 走 走了 回 回来 过来 起来 出来 进去
 好 好的 行 可以 对 是的 没错 收到 明白 了解
+the and for are but not you all can had her was one our out has his how its may
+who did get let put say she too use that with have this will your from they been
+were what when where which about would there their could other after think really
+just very also some into than then them these those does done being here much more
+most such like dont didn doesn wasn weren haven hasn won wouldn shouldn couldn
+is am be to of in it on at by as an or if so no up do my we he me us him
 """.split())
 
 # 有字面长度但**没有区分度**的词。它们能匹配上几乎所有事件，
@@ -52,6 +58,7 @@ GENERIC = frozenset("""
 事情 事儿 问题 东西 情况 内容 方面 部分 相关 有关 其他 其它
 一些 有点 有些 稍微 很多 不少 大量 少量
 信息 消息 描述 说明 记录 对话 聊天 内容
+thing things stuff something anything everything nothing
 """.split())
 
 # 纯标点 / 纯数字 / 纯空白：既不是词，也没法当检索键。
@@ -80,7 +87,7 @@ def _reject(token: str, entities: set[str]) -> str:
         return ""                      # 实体名优先，长度和停用词都不管
     if token.lower() in STOPWORDS or token in STOPWORDS:
         return "停用词"
-    if token in GENERIC:
+    if token.lower() in GENERIC or token in GENERIC:
         return "空词"
     if len(token) < 2:
         return "单字"
@@ -88,7 +95,9 @@ def _reject(token: str, entities: set[str]) -> str:
         return "纯标点"
     if _ONLY_NUM.match(token):
         return "纯数字"
-    if len(token) > 12:
+    # CJK > 12 chars is usually a whole sentence; ASCII English words/identifiers can reach 24 chars
+    max_len = 24 if token.isascii() else 12
+    if len(token) > max_len:
         # 一句话被当成关键词。它不是检索键，是一条摘要的劣质副本。
         return "过长"
     return ""

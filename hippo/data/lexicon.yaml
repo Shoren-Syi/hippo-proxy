@@ -26,6 +26,12 @@ plan:
   - '(记得|要|得)[^。！？]{0,10}(提醒|叫我)'
   - '(到点|准时)[^。！？]{0,8}(提醒|叫)'
   - '(叫我|喊我)起床'
+  # English plan triggers (bounded spans, case-insensitive)
+  - '(?i)\bremind me\b'
+  - '(?i)\bdon''t let me forget\b'
+  - '(?i)\bdon''t forget to\b'
+  - '(?i)\bwake me up\b'
+  - '(?i)\b(tomorrow|tonight|next week|next month|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b[^.!?]{0,24}\b(at \d|call|meet|submit|deploy|remind|flight|appointment|deadline)\b'
 
 # 偏好：口味、习惯、好恶。角色卡里"他喜欢什么"几乎全从这里来
 preference:
@@ -47,11 +53,18 @@ preference:
   - '我的?爱好'
   - '我(有点|很|特别|超)(怕|讨厌|喜欢|爱|烦)'
   - '我把[^。！？]{0,4}戒了'
+  # English preference triggers
+  - '(?i)\bi (really )?(love|prefer|hate|dislike|avoid|can''t stand)\b'
+  - '(?i)\bi don''t (like|eat|drink|use)\b'
+  - '(?i)\bmy favorite\b'
+  - '(?i)\bi usually\b[^.!?]{2,32}'
+  - '(?i)\bi (quit|stopped) (smoking|drinking|coffee|sugar)\b'
 
 # 时间锚：单独出现不算信号（"去年那部电影真好看"），只用来给 fact 加标注
 time:
   - '去年|前年|今年|明年|上周|上个月|上礼拜|小时候|那会儿|那时候|当时|以前|从前|刚毕业|刚工作|几年前|多年前|前阵子'
   - '\d{4}\s*年'
+  - '(?i)\b(last year|last month|last week|years ago|months ago|previously|used to|back in \d{4})\b'
 
 # 事实：身份、居所、职业、家人、宠物、健康、技能
 # 中文的"了"极易误判（"我吃了"不是事实陈述），一律不放进模式里
@@ -103,6 +116,17 @@ fact:
   - '我(报|上|读)了?[^。！？]{0,8}(班|课|夜校|培训)'
   - '我在[^。！？]{1,10}(当|做)(老师|医生|护士|工程师|会计|司机|厨师|警察|编辑|设计)'
   - '我(家|家里)?有(一?[只个条匹头])?[^。！？]{0,8}(猫|狗|仓鼠|兔子|鸟|鱼|乌龟|蛇|鹦鹉|柯基|柴犬|金毛)'
+  # English fact triggers (identity, residence, work, family, pets, allergies, decisions)
+  - '(?i)\b(my name is|i''m called|call me)\b[^.!?]{1,24}'
+  - '(?i)\bi (live|moved|relocated|am based|reside) (in|to)\b[^.!?]{1,28}'
+  - '(?i)\bi (work|worked) (at|for|as)\b[^.!?]{1,32}'
+  - '(?i)\bi am an? [a-z -]{2,24}(engineer|developer|designer|teacher|doctor|student|founder|writer|researcher|manager|analyst|architect)\b'
+  - '(?i)\b(i''m|i am) allergic to\b[^.!?]{1,24}'
+  - '(?i)\bmy (wife|husband|partner|girlfriend|boyfriend|mom|mother|dad|father|sister|brother|son|daughter|dog|cat|pet)\b[^.!?]{1,28}'
+  - '(?i)\bi (have|adopted|own) (a |an |\d+ )?(dog|cat|pet|son|daughter|kids|children)\b'
+  - '(?i)\bmy (birthday|hometown|job|company|school|university|major|timezone)\b'
+  - '(?i)\b(we |i )(decided to|switched to|migrated to|chose|use)\b[^.!?]{2,32}'
+  - '(?i)\bremember that\b[^.!?]{2,40}'
 
 # 疑问句护栏：这些出现在结尾，几乎一定不是陈述句。
 # 只认结尾，不做句中判断——"我不确定这是不是真的"不该被误挡。

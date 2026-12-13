@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+Major global-readiness release: **Zero-Dependency Native MCP Server**, **Bilingual EN / 中文 Visual Board & English NLP**, **SQLite FTS5 BM25 Hybrid Retrieval**, and **Official LoCoMo Public Benchmark**.
+
+### Highlights
+- **Native MCP Server (`hippo mcp`)**: Zero-dependency stdio JSON-RPC 2.0 server exposing 7 memory tools (`hippo_remember`, `hippo_recall`, `hippo_set_fact`, `hippo_facts`, `hippo_traits`, `hippo_pin`, `hippo_stats`) and 2 resources (`hippo://stats`, `hippo://facts/<session>`) for **Claude Code**, **Cursor**, **Claude Desktop**, and **Codex CLI** — sharing the same SQLite WAL database as `hippo serve`.
+- **SQLite FTS5 BM25 Hybrid Retrieval**: Fused IDF-weighted SQLite `bm25(events_fts)` full-text ranking into L2 retrieval (`Store.fts_search_tokens` + `l2_search`), improving English & long-utterance recall dramatically while staying at ~9 ms p50 with zero vector DBs.
+- **Official LoCoMo Public Benchmark (`hippo/tools/eval_locomo.py`)**: Reproducible evaluation on `snap-research/locomo` (`locomo10.json`: 10 conversations, 5,882 turns, 1,536 answerable QAs) achieving **76.2% Evidence Recall@20**, **95.8% Session Recall@20**, **96.2%–99.0% token savings**, and **8.88 ms p50 latency** (zero embeddings, zero LLM calls).
+- **Native English & Global i18n**: Full `EN / 中文` toggle & browser auto-detect on `/board` (plus auto-hiding DSH-only QQ panel in standalone proxy mode), English prescreen rules (`lexicon.yaml`), English fact aliases (`fact_keys.yaml`), English stopword/stemming support, and case-insensitive word-boundary entity matching.
+
 ## 1.0.0
 
 First standalone global PyPI release of **`hippo-proxy`** — extracted from the production-tested Hippo kernel (`M0`–`M78`, 1,100+ unit & integration tests) originally developed alongside [`dsh-plugin-xujie-memory`](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory).
