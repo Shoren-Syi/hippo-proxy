@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hippo-mem"
+version = "1.0.0"
+description = "Zero-Vector-DB SQLite Memory Proxy & Interactive Visual Graph for any OpenAI-compatible LLM."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "Shoren-Syi" },
+]
+keywords = [
+    "llm",
+    "memory",
+    "sqlite",
+    "fts5",
+    "openai-proxy",
+    "deepseek",
+    "ollama",
+    "sillytavern",
+    "ai-agent",
+    "long-term-memory",
+    "knowledge-graph",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Database",
+]
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "tzdata>=2024.1",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+server = []
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+hippo = "hippo.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Shoren-Syi/hippo-mem"
+Repository = "https://github.com/Shoren-Syi/hippo-mem"
+Issues = "https://github.com/Shoren-Syi/hippo-mem/issues"
+Changelog = "https://github.com/Shoren-Syi/hippo-mem/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["hippo*"]
+
+[tool.setuptools.package-data]
+hippo = [
+    "data/*.yaml",
+    "data/*.sql",
+    "data/*.html",
+    "data/migrations/*.sql",
+    "data/*.md",
+    "data/prompts/*.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: large-scale performance tests (skip with -m 'not slow')",
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
