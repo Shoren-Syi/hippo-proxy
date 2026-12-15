@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 154" width="1200" height="154" role="img" aria-label="hippo-proxy key metrics">
+  <defs>
+    <linearGradient id="stripBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#060a13" stop-opacity="0" />
+      <stop offset="50%" stop-color="#0a1224" stop-opacity="0" />
+      <stop offset="100%" stop-color="#060a13" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1200" height="154" fill="url(#stripBg)" />
+  
+  <g transform="translate(12, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#83aaff" stroke-opacity="0.32" stroke-width="1.2" />
+    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#83aaff" />
+    <circle cx="260" cy="24" r="4" fill="#83aaff" fill-opacity="0.85" />
+    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.9" fill="#83aaff">PEAK PROCESS RAM</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">59 MB</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">4.87 MB DB · 8,001 events · 0 GPU</text>
+  </g>
+  <g transform="translate(310, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#73d6c9" stroke-opacity="0.32" stroke-width="1.2" />
+    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#73d6c9" />
+    <circle cx="260" cy="24" r="4" fill="#73d6c9" fill-opacity="0.85" />
+    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.9" fill="#73d6c9">RETRIEVAL P50 LATENCY</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">8.88 ms</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">Pure SQLite WAL + FTS5 BM25</text>
+  </g>
+  <g transform="translate(608, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#efc683" stroke-opacity="0.32" stroke-width="1.2" />
+    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#efc683" />
+    <circle cx="260" cy="24" r="4" fill="#efc683" fill-opacity="0.85" />
+    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.9" fill="#efc683">TOKEN SAVINGS</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">96.2%</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">95.8% LoCoMo Session R@20</text>
+  </g>
+  <g transform="translate(906, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#b49cff" stroke-opacity="0.32" stroke-width="1.2" />
+    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#b49cff" />
+    <circle cx="260" cy="24" r="4" fill="#b49cff" fill-opacity="0.85" />
+    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.9" fill="#b49cff">IDLE LLM CALLS / 24H</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">0</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">0.000 Contradiction · Local Heartbeat</text>
+  </g>
+</svg>

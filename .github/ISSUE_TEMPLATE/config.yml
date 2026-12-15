@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🧩 MCP Setup Guide (Claude Code / Cursor / Codex)
+    url: https://github.com/Shoren-Syi/hippo-proxy/blob/main/examples/mcp.md
+    about: Quick configuration examples for Claude Code, Cursor, Claude Desktop, and Codex CLI.
+  - name: 🔌 DeepSeek Harness (DSH) Adapter
+    url: https://github.com/Shoren-Syi/dsh-plugin-xujie-memory
+    about: Looking for the native DeepSeek Harness plugin with bundled Windows runtime?

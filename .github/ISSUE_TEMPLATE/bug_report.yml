@@ -1,0 +1,64 @@
+name: 🐛 Bug Report
+description: Report a crash, incorrect recall, proxy issue, MCP bug, or UI glitch
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please fill in the details below so we can reproduce and fix it quickly.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - OpenAI Proxy (`hippo serve`)
+        - Native MCP Server (`hippo mcp`)
+        - Retrieval / Packing / Forgetting
+        - Visual Memory Board (`/board`)
+        - CLI (`hippo init / doctor / recall / ...`)
+        - Benchmarks / Tools
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `hippo serve` or `hippo mcp`
+        2. Send request / call tool ...
+        3. Observe error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Output of `hippo --version` and `hippo doctor` (redact any API keys!)
+      placeholder: |
+        - OS: (e.g. macOS 15 / Ubuntu 24.04 / Windows 11)
+        - Python: (e.g. 3.12)
+        - hippo-proxy version: (e.g. 1.1.0)
+        - Client / Upstream LLM: (e.g. Claude Code / Cursor / DeepSeek / Ollama)
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or traceback
+      render: shell
+    validations:
+      required: false
