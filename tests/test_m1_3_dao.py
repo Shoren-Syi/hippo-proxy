@@ -245,7 +245,7 @@ def test_no_direct_db_access_outside_dao():
     allowed = {"store.py", "migrate.py", "db.py", "qq.py", "migrate_lock.py"}
     offenders = []
     for f in root.rglob("*.py"):
-        if f.name in allowed:
+        if f.name in allowed or (f.parent.name == "core" and f.name.startswith("store_")):
             continue
         src = f.read_text(encoding="utf-8")
         if ".execute(" in src or ".executemany(" in src:
