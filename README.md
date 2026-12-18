@@ -12,7 +12,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Why hippo-proxy](#-why-hippo-proxy) · [Quickstart](#-60-second-quickstart) · [Benchmarks](docs/benchmarks.md) · [Architecture](docs/architecture.md) · [CLI & Examples](docs/cli-reference.md)
+[Why hippo-proxy](#-why-hippo-proxy) · [Quickstart](#-60-second-quickstart) · [Architecture](#-architecture) · [Benchmarks](docs/benchmarks.md) · [CLI & Examples](docs/cli-reference.md)
 
 Change **one line (`base_url`)** for any OpenAI-compatible app — or run **`hippo mcp`** for **Claude Code, Cursor, Claude Desktop & Codex CLI**.
 
@@ -22,8 +22,25 @@ Change **one line (`base_url`)** for any OpenAI-compatible app — or run **`hip
 
 <div align="center">
   <img src="docs/memory-board.gif" alt="hippo-proxy live interactive 3D memory graph" width="100%" />
-  <p><sub>Live 3D memory graph at <code>http://127.0.0.1:8787/board</code> (<code>EN / 中文</code>) served directly by <code>hippo serve</code></sub></p>
+  <p><sub>Live capture from <code>http://127.0.0.1:8787/board</code> — bilingual <code>EN / 中文</code> 3-layer memory field + Doubts halo, served directly by <code>hippo serve</code></sub></p>
 </div>
+
+<details>
+<summary>📸 View high-resolution screenshots (English Field · Chinese Field · Node Inspector · List View)</summary>
+
+<br />
+
+| Full Memory Field (English) | Node Detail Inspector |
+| :---: | :---: |
+| ![Full Memory Field (English)](docs/memory-dashboard-en.png) | ![Node Detail Inspector](docs/board-detail.png) |
+
+| Full Memory Field (Chinese) | Memory List Explorer |
+| :---: | :---: |
+| ![Full Memory Field (Chinese)](docs/memory-dashboard.png) | ![Memory List Explorer](docs/board-list.png) |
+
+</details>
+
+<br />
 
 <div align="center">
   <img src="docs/assets/metrics-strip.svg" alt="59 MB Peak RAM, 8.88 ms p50 FTS5, 96.2% Token Savings, 0 Idle LLM Calls" width="100%" />
@@ -31,56 +48,105 @@ Change **one line (`base_url`)** for any OpenAI-compatible app — or run **`hip
 
 ---
 
-## Why `hippo-proxy`?
+## ✨ Why `hippo-proxy`?
 
-For personal agents, coding companions, and long-running chats, **deterministic SQLite WAL + FTS5 BM25 beats heavy vector DBs on cost, speed, and prefix-cache stability**:
+Deterministic **SQLite WAL + FTS5 BM25** beats heavy vector stacks on cost, speed, and KV prefix-cache hit rate:
 
 | Capability | Vector DB + Embeddings | **`hippo-proxy` (SQLite WAL + FTS5)** |
 | :--- | :--- | :--- |
-| **Footprint** | Docker + Vector DB + Embedder (GBs) | **1 SQLite file · `59 MB` peak RAM · 0 GPU** |
-| **KV Prefix Cache** | Broken on dynamic chunking | **Preserved (~72% hit)** via `A→B→C→D→E` packing |
-| **Temporal Facts** | Fuzzy cosine false positives | **Deterministic ledger** (`0.000` contradictions, `--at`) |
-| **Maintenance** | Background LLM re-indexing | **Ebbinghaus curve + 0 idle LLM calls** |
+| **Runtime Footprint** | Docker + Vector DB + Embedder (GBs) | **1 SQLite file · `59 MB` peak RAM · 0 GPU** |
+| **KV Prefix Cache** | Broken (shuffled chunks bust cache) | **Preserved (~72% hit)** via `A→B→C→D→E` packing |
+| **Dates & Negations** | Fuzzy cosine false positives | **Deterministic** FTS5 BM25 + temporal ledger |
+| **Forgetting & Audit** | Flat Top-K (stale noise piles up) | **Ebbinghaus curve** (`hot/warm/cold`) + live `/board` |
 
-## 60-Second Quickstart
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**🧩 Dual Mode: Proxy + Native MCP**
+Drop-in OpenAI proxy (`hippo serve`) plus zero-dep stdio JSON-RPC 2.0 MCP server (`hippo mcp`) sharing one SQLite WAL file.
+
+</td>
+<td width="50%" valign="top">
+
+**⚡ Prefix-Cache Friendly Packing**
+Orders prompt blocks `A:Persona → B:Cards → C:Pinned/Facts → D:Memory → E:Dynamic → Anchor` with D-block reuse.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**⏳ Ebbinghaus Decay & Nostalgia Penetration**
+Half-life scales with importance (`3d / 30d / 180d`) and strengthens on recall; explicit cues (*"before"*) reach cold storage.
+
+</td>
+<td width="50%" valign="top">
+
+**📜 Temporal Fact Ledger (`0.000` Contradictions)**
+Single-valued facts evolve via `[valid_from, valid_to)` intervals, supporting `--at` point-in-time queries.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**🔒 Verbatim Anchoring & Budget Breaker**
+Extracted memories stay anchored to raw utterances (`raw`); daily token caps degrade smoothly without breaking chat.
+
+</td>
+<td width="50%" valign="top">
+
+**🌌 Live Bilingual 3D Board & 0-Cost Heartbeat**
+Visual search, pinning, daily `VACUUM INTO` backups, and local maintenance at `/board` with **0 idle LLM calls**.
+
+</td>
+</tr>
+</table>
+
+---
+
+## ⚡ 60-Second Quickstart
 
 ```bash
 pip install hippo-proxy
 hippo init
 ```
 
-### Option A — Native MCP Server (Claude Code / Cursor / Codex)
+- **MCP Server (Claude Code / Cursor / Codex):** `claude mcp add hippo -- hippo mcp` (configs in [`examples/mcp.md`](examples/mcp.md))
+- **OpenAI Proxy + 3D Board:** `hippo serve` → point `base_url` to `http://127.0.0.1:8787/v1` and pass `X-Hippo-Session` (see [`examples/openai_sdk.py`](examples/openai_sdk.py), [`examples/ollama_local.py`](examples/ollama_local.py), [`examples/sillytavern.md`](examples/sillytavern.md))
 
-```bash
-claude mcp add hippo -- hippo mcp
+---
+
+## 🧠 Architecture
+
+```mermaid
+flowchart LR
+    Client["OpenAI Client / Ollama"] -->|POST /v1/chat/completions| Proxy["hippo serve (FastAPI)"]
+    Agent["Claude Code / Cursor / Codex"] -->|stdio JSON-RPC 2.0| MCP["hippo mcp (MCP Server)"]
+    Proxy --> Pack["Prefix-Stable Packer (A→B→C→D→E→Anchor)"]
+    Pack --> Retrieve["3-Stage Retrieval (L1 → FTS5 BM25 → L3 Drill)"]
+    MCP --> Retrieve
+    Retrieve <--> DB[("SQLite WAL (~/.hippo/mem.db)")]
+    Proxy -.->|Async| Extract["Prescreen + Extractor + Passive Reflect"]
+    Extract -.-> DB
+    HB["0-Cost Heartbeat + Daily Backup"] -.-> DB
+    DB --> Board["Bilingual 3D Graph (/board)"]
+
+    classDef blue fill:#101a30,stroke:#83aaff,color:#dbe8ff,stroke-width:1.5px;
+    classDef gold fill:#241d11,stroke:#efc683,color:#fef3c7,stroke-width:1.5px;
+    classDef teal fill:#0e2224,stroke:#73d6c9,color:#ccfbf1,stroke-width:1.5px;
+    classDef violet fill:#1c1630,stroke:#b49cff,color:#ede9fe,stroke-width:1.5px;
+
+    class Proxy,MCP,Board blue;
+    class DB,Pack gold;
+    class Retrieve,HB teal;
+    class Extract violet;
 ```
 
-Exposes 7 tools (`hippo_remember`, `hippo_recall`, `hippo_set_fact`, `hippo_facts`, `hippo_traits`, `hippo_pin`, `hippo_stats`) and 2 resources (`hippo://stats`, `hippo://facts/<session>`). See [`examples/mcp.md`](examples/mcp.md) for Cursor, Claude Desktop, and Codex CLI configs.
+## 📖 Documentation (`docs/`)
 
-### Option B — OpenAI-Compatible Memory Proxy
-
-```bash
-hippo serve   # Proxy on /v1 + live 3D graph on /board
-```
-
-```python
-from openai import OpenAI
-
-client = OpenAI(base_url="http://127.0.0.1:8787/v1", api_key="sk-...")
-resp = client.chat.completions.create(
-    model="deepseek-chat",
-    messages=[{"role": "user", "content": "I live in Austin and I'm allergic to peanuts."}],
-    extra_headers={"X-Hippo-Session": "alex"},
-)
-```
-
-## Documentation (`docs/`)
-
-- **[Measured Benchmarks](docs/benchmarks.md)** — LoCoMo (`R@20 = 76.2%`, `96.2%` token savings), 200-turn recall (`100%` / `-83.1%` tokens), and 20-concurrency load tests (`0.0%` errors).
-- **[Architecture & 3D Board](docs/architecture.md)** — `A→B→C→D→E` packing, 3-stage hybrid retrieval, Ebbinghaus decay, and `/board` screenshots.
-- **[CLI Reference & Examples](docs/cli-reference.md)** — Full CLI commands, Ollama local setup, and SillyTavern guide.
-- **[DSH Adapter](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory)** — Official DeepSeek Harness plugin powered by this kernel.
-
-## Contributing & License
-
-See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md), and [`SECURITY.md`](SECURITY.md). Released under the [MIT License](LICENSE).
+- **[Measured Benchmarks](docs/benchmarks.md)** — LoCoMo (`R@20 = 76.2%`, `96.2%` token savings), 200-turn recall (`100%` / `-83.1%` tokens), 20-concurrency stress test.
+- **[Architecture & Board Guide](docs/architecture.md)** — Deep dive into retrieval, Ebbinghaus decay, temporal facts, and `/board` layers.
+- **[CLI Reference & Examples](docs/cli-reference.md)** — Complete CLI commands & client guides.
+- **[Official DSH Plugin](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory)** · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`SECURITY.md`](SECURITY.md) · [MIT License](LICENSE)
